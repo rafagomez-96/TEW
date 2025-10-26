@@ -32,9 +32,10 @@
         <!-- [WARNING] Using platform encoding (UTF-8 actually) to copy filtered 
             resources, i.e. build is platform dependent! -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
         <!-- JBoss dependency versions -->
-        <version.wildfly.maven.plugin>3.0.0.Final</version.wildfly.maven.plugin>
+        <version.wildfly.maven.plugin>5.0.0.Final</version.wildfly.maven.plugin>
 
         <!-- Define the version of the JBoss BOMs we want to import to specify tested stacks. -->
         <version.jboss.bom>27.0.1.Final</version.jboss.bom>
@@ -99,6 +100,38 @@
     </dependencyManagement>
 	
     <dependencies>
+
+        <!-- ================================================================================ -->
+        <!-- ============================ START MODIFIED STUDENT ============================ -->
+        <!-- ================================================================================ -->
+
+    
+        <!-- (DONE) PrimeFaces para componentes JSF avanzados -->
+        <dependency> 
+            <groupId>org.primefaces</groupId> 
+            <artifactId>primefaces</artifactId> 
+            <version>14.0.0</version> 
+            <classifier>jakarta</classifier> 
+        </dependency> 
+
+        <!-- (DONE) Driver HSQLDB para aceder a base de datos -->
+        <dependency> 
+            <groupId>org.hsqldb</groupId> 
+            <artifactId>hsqldb</artifactId> 
+            <version>2.7.2</version> 
+        </dependency> 
+
+        <!-- (DONE) JSTL API para usar etiquetas JSTL en las páginas JSP -->
+        <dependency>
+            <groupId>jakarta.servlet.jsp.jstl</groupId>
+            <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+            <version>3.0.0</version>
+        </dependency>
+
+        <!-- ================================================================================ -->
+        <!-- ============================= END MODIFIED STUDENT ============================= -->
+        <!-- ================================================================================ -->
+
 
         <!-- Import the CDI API, we use provided scope as the API is included in WildFly / JBoss EAP -->
         <dependency>
