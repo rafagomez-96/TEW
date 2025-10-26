@@ -1,0 +1,2 @@
+java -classpath .\hsqldb.jar org.hsqldb.util.DatabaseManagerSwing -url jdbc:hsqldb:hsql://localhost/localDB -driver org.hsqldb.jdbcDriver
+java -classpath .\hsqldb.jar org.hsqldb.util.DatabaseManagerSwing -url jdbc:hsqldb:hsql://localhost/teamworkDB -driver org.hsqldb.jdbcDriver
