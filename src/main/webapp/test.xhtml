@@ -1,0 +1,134 @@
+<ui:composition
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    template="/templates/basic.xhtml"
+> 
+
+    <ui:define name="subtitle">beanTest Management</ui:define>
+
+    <ui:define name="cuerpo">
+        <h:form id="formbeanTest">
+
+            <!-- Button to load the lists -->
+            <h:commandButton value="Cargar Listado" action="#{beanTest.listado}" />
+
+            <p:tabView dynamic="true" cache="false">
+
+                <!-- TAB: Comentarios -->
+                <p:tab title="Comentarios">
+                    <p:dataTable var="comentario" value="#{beanTest.comentarios}" border="1" id="tablaComentarios">
+                        <p:column>
+                            <f:facet name="header">ID</f:facet>
+                            #{comentario.id}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Autor</f:facet>
+                            #{comentario.autor}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Fecha</f:facet>
+                            #{comentario.fecha}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Mensaje</f:facet>
+                            #{comentario.mensaje}
+                        </p:column>
+                    </p:dataTable>
+                </p:tab>
+
+                <!-- TAB: HistorialEstados -->
+                <p:tab title="Historial de Estados">
+                    <p:dataTable var="historial" value="#{beanTest.historialEstados}" border="1" id="tablaHistorial">
+                        <p:column>
+                            <f:facet name="header">ID</f:facet>
+                            #{historial.id}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Incidencia</f:facet>
+                            #{historial.incidencia}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Fecha</f:facet>
+                            #{historial.fecha}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Estado Anterior</f:facet>
+                            #{historial.estadoAnterior}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Estado Nuevo</f:facet>
+                            #{historial.estadoNuevo}
+                        </p:column>
+                    </p:dataTable>
+                </p:tab>
+
+                <!-- TAB: Incidencias -->
+                <p:tab title="Incidencias">
+                    <p:dataTable var="incidencia" value="#{beanTest.incidencias}" border="1" id="tablaIncidencias">
+                        <p:column>
+                            <f:facet name="header">ID</f:facet>
+                            #{incidencia.id}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Titulo</f:facet>
+                            #{incidencia.titulo}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Descripcion</f:facet>
+                            #{incidencia.descripcion}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Fecha de Creacion</f:facet>
+                            #{incidencia.fechaCreacion}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Categoria</f:facet>
+                            #{incidencia.categoria}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Solicitante</f:facet>
+                            #{incidencia.solicitante}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Tecnico</f:facet>
+                            #{incidencia.tecnico}
+                        </p:column>
+                    </p:dataTable>
+                </p:tab>
+
+                <!-- TAB: Usuarios -->
+                <p:tab title="Usuarios">
+                    <p:dataTable var="usuario" value="#{beanTest.usuarios}" border="1" id="tablaUsuarios">
+                        <p:column>
+                            <f:facet name="header">DNI</f:facet>
+                            #{usuario.dni}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Contraseña</f:facet>
+                            #{usuario.passwd}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Rol</f:facet>
+                            #{usuario.rol}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Nombre</f:facet>
+                            #{usuario.nombre}
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Apellidos</f:facet>
+                            #{usuario.apellidos}
+                        </p:column>
+                    </p:dataTable>
+                </p:tab>
+
+            </p:tabView>
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>
