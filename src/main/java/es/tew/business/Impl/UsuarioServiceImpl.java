@@ -10,13 +10,25 @@ import es.tew.model.Usuario;
 public class UsuarioServiceImpl implements UsuarioService
 {
     @Override
+    public Optional<Usuario> verify(Usuario data)
+    {
+        Usuario user = PersistenceFactory.getUsuarioDAO().getByDni(data.getDni());
+
+        if (data == null || user == null) return Optional.empty();
+        
+        if (user.getPasswd().equals(data.getPasswd())) return Optional.of(user);
+        
+        return Optional.empty();
+    }
+
+    @Override
     public boolean exists(Usuario data) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'exists'");
     }
 
     @Override
-    public Optional<Usuario> verify(Usuario data)
+    public Optional<Usuario> valid(Usuario data)
     {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'verify'");

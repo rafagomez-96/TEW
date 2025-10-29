@@ -16,7 +16,7 @@ public class IncidenciaServiceImpl implements IncidenciaService
     }
 
     @Override
-    public Optional<Incidencia> verify(Incidencia data) 
+    public Optional<Incidencia> valid(Incidencia data) 
     {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'verify'");

@@ -16,7 +16,7 @@ public interface GenericService<T>
      * @param data
      * @return
      */
-    public Optional<T> verify(T data);
+    public Optional<T> valid(T data);
 
     /**
      * Checks if the given data already exists in the system.

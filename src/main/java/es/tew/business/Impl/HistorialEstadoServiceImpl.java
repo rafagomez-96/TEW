@@ -16,7 +16,7 @@ public class HistorialEstadoServiceImpl implements HistorialEstadoService
     }
 
     @Override
-    public Optional<HistorialEstado> verify(HistorialEstado data)
+    public Optional<HistorialEstado> valid(HistorialEstado data)
     {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'verify'");

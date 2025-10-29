@@ -16,7 +16,7 @@ public class ComentarioServiceImpl implements ComentarioService
     }
 
     @Override
-    public Optional<Comentario> verify(Comentario data)
+    public Optional<Comentario> valid(Comentario data)
     {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'verify'");
