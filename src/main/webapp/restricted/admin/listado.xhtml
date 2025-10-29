@@ -13,6 +13,10 @@
             <p:dataTable var="incidencia" value="#{beanIncidencias.incidencias}" border="1" id="tablaListado">  
                 <p:column><f:facet name="header">#{msgs.issue_title}</f:facet>#{incidencia.titulo}</p:column>  
                 <p:column><f:facet name="header">#{msgs.issue_creationDate}</f:facet>#{incidencia.fechaCreacion}</p:column>
+                
+                <p:column><f:facet name="header">#{msgs.history_lastUpdate}</f:facet>#{beanIncidencias.getLastUpdatedIncidenciaById(incidencia.id)}</p:column>
+                
+                <p:column><f:facet name="header">#{msgs.history_currentState}</f:facet>#{beanIncidencias.getEstadoIncidenciaById(incidencia.id)}</p:column>
                 <p:column><f:facet name="header">#{msgs.issue_category}</f:facet>#{incidencia.categoria}</p:column>
 
                 <!--

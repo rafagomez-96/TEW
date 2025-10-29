@@ -48,4 +48,9 @@ public class IncidenciaServiceImpl implements IncidenciaService
     {
         return PersistenceFactory.getIncidenciaDAO().getAll();
     }
+
+    @Override
+    public List<Incidencia> getOrderedByCreationDate() {
+        return PersistenceFactory.getIncidenciaDAO().getOrderedByCreationDate();
+    }
 }

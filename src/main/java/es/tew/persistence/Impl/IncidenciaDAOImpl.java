@@ -108,5 +108,34 @@ public class IncidenciaDAOImpl implements IncidenciaDAO{
         // Return the list of Comentario objects
         return comentarios;
     }
-    
+
+    @Override
+    public List<Incidencia> getOrderedByCreationDate()
+    {
+        // Retrieve all Comentario records from the database
+        List<Incidencia> comentarios = DBHelper.executeQuery(con -> {
+            List<Incidencia> result = new ArrayList<>();
+            try (
+                Statement stmt = con.createStatement();
+                ResultSet rs = stmt.executeQuery("SELECT * FROM " + TABLE_NAME + " ORDER BY FECHA_CREACION DESC")
+            ) {
+                while (rs.next()) {
+                    Timestamp tmp = rs.getTimestamp("FECHA_CREACION");
+                    result.add(new Incidencia(
+                        rs.getInt("ID"),
+                        rs.getString("TITULO"),
+                        rs.getString("DESCRIPCION"),
+                        tmp != null ? tmp.toLocalDateTime(): null,
+                        rs.getString("CATEGORIA"),
+                        rs.getString("SOLICITANTE"),
+                        rs.getString("TECNICO")
+                    ));
+                }
+            }
+            return result;
+        });
+
+        // Return the list of Comentario objects
+        return comentarios;
+    }
 }

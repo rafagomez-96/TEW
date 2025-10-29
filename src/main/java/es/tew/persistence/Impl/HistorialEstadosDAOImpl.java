@@ -102,5 +102,41 @@ public class HistorialEstadosDAOImpl implements HistorialEstadoDAO {
         // Return the list of Comentario objects
         return comentarios;
     }
-    
+
+    @Override
+    public List<HistorialEstado> getLatest() {
+        // Retrieve the latest HistorialEstado record per incidencia
+        List<HistorialEstado> historiales = DBHelper.executeQuery(con -> {
+            List<HistorialEstado> result = new ArrayList<>();
+            String query = """
+                SELECT h.ID, h.INCIDENCIA, h.FECHA, h.ESTADO_ANTERIOR, h.ESTADO_NUEVO
+                FROM PUBLIC.HISTORIALESTADOS h
+                INNER JOIN (
+                    SELECT INCIDENCIA, MAX(FECHA) AS MAX_FECHA
+                    FROM PUBLIC.HISTORIALESTADOS
+                    GROUP BY INCIDENCIA
+                ) ult ON h.INCIDENCIA = ult.INCIDENCIA AND h.FECHA = ult.MAX_FECHA
+            """;
+
+            try (
+                Statement stmt = con.createStatement();
+                ResultSet rs = stmt.executeQuery(query)
+            ) {
+                while (rs.next()) {
+                    Timestamp tmp = rs.getTimestamp("FECHA");
+                    result.add(new HistorialEstado(
+                        rs.getInt("ID"),
+                        rs.getInt("INCIDENCIA"),
+                        tmp != null ? tmp.toLocalDateTime() : null,
+                        rs.getString("ESTADO_ANTERIOR"),
+                        rs.getString("ESTADO_NUEVO")
+                    ));
+                }
+            }
+            return result;
+        });
+
+        // Return the list of latest HistorialEstado objects
+        return historiales;
+    }
 }

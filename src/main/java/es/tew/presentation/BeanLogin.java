@@ -41,7 +41,9 @@ public class BeanLogin implements Serializable {
                 FacesContext jsfCtx = FacesContext.getCurrentInstance();  
                 ResourceBundle bundle = jsfCtx.getApplication().getResourceBundle(jsfCtx, "msgs"); 
                 FacesMessage msg = new FacesMessage(FacesMessage.SEVERITY_WARN, bundle.getString("login_error"), null);  
-                jsfCtx.addMessage(null, msg);  
+                jsfCtx.addMessage(null, msg);
+
+                System.out.println("Login failed for user: " + user.getDni()); //DEBUG
                 return "login"; 
             }
 
@@ -49,6 +51,7 @@ public class BeanLogin implements Serializable {
             Map<String, Object> session = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();  
             session.put("LOGGEDIN_USER", user);
 
+            System.out.println("Login success for user: " + user.getDni() + " | Outcome: " + user.getRol()); //DEBUG
             return user.getRol();
 
         } catch (Exception e) {

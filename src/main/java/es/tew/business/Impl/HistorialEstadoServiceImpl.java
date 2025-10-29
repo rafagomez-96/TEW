@@ -48,4 +48,9 @@ public class HistorialEstadoServiceImpl implements HistorialEstadoService
     {
         return PersistenceFactory.getHistorialEstadoDAO().getAll();
     }
+
+    @Override
+    public List<HistorialEstado> getLatest() {
+        return PersistenceFactory.getHistorialEstadoDAO().getLatest();
+    }
 }
