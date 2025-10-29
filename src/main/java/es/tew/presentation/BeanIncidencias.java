@@ -6,7 +6,7 @@ import es.tew.business.Interfaces.IncidenciaService;
 import es.tew.infrastructure.ServiceFactory;
 import es.tew.model.IncidenciaAgregado;
 import jakarta.enterprise.context.SessionScoped; 
-import jakarta.inject.Named; 
+import jakarta.inject.Named;
 
 @Named("beanIncidencias") 
 @SessionScoped 
@@ -15,6 +15,7 @@ public class BeanIncidencias implements java.io.Serializable
     private final IncidenciaService incidenciaService = ServiceFactory.getIncidenciaService(); 
 
     private List<IncidenciaAgregado> incidencias;
+    private IncidenciaAgregado incidencia;
 
     public String listar_admin() { 
         try { 
@@ -36,5 +37,13 @@ public class BeanIncidencias implements java.io.Serializable
 
     public void setIncidencias(List<IncidenciaAgregado> incidencias) {
         this.incidencias = incidencias;
+    }
+
+    public IncidenciaAgregado getIncidencia() {
+        return incidencia;
+    }
+
+    public void setIncidencia(IncidenciaAgregado incidencia) {
+        this.incidencia = incidencia;
     }
 }

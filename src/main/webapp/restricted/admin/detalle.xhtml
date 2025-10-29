@@ -1,0 +1,101 @@
+<ui:composition
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    template="/templates/admin.xhtml">
+
+    <ui:define name="cuerpo">
+        <h:form id="incidenciaForm">
+
+            <p:panel header="#{msgs.detalle_incidencia}" style="margin-bottom:20px;">
+                <h:panelGrid columns="2" columnClasses="label,value" cellpadding="5">
+                    <h:outputText value="ID:" />
+                    <h:outputText value="#{beanIncidencias.incidencia.id}" />
+
+                    <h:outputText value="#{msgs.issue_title}:" />
+                    <h:outputText value="#{beanIncidencias.incidencia.titulo}" />
+
+                    <h:outputText value="#{msgs.issue_description}:" />
+                    <h:outputText value="#{beanIncidencias.incidencia.descripcion}" />
+
+                    <h:outputText value="#{msgs.issue_category}:" />
+                    <h:outputText value="#{beanIncidencias.incidencia.categoria}" />
+
+                    <h:outputText value="#{msgs.issue_creationDate}:" />
+                    <h:outputText value="#{beanIncidencias.incidencia.fechaCreacion}" />
+
+                    <h:outputText value="#{msgs.history_lastUpdate}:" />
+                    <h:outputText value="#{beanIncidencias.incidencia.ultimaModificacion}" />
+
+                    <h:outputText value="#{msgs.history_currentState}:" />
+                    <h:outputText value="#{beanIncidencias.incidencia.estadoActual}" />
+                </h:panelGrid>
+            </p:panel>
+
+            <p:panel header="#{msgs.issue_requester}" style="margin-bottom:20px;">
+                <h:panelGrid columns="2" columnClasses="label,value" cellpadding="5">
+                    <h:outputText value="#{msgs.user_dni}:" />
+                    <h:outputText value="#{beanIncidencias.incidencia.solicitanteDni}" />
+
+                    <h:outputText value="#{msgs.user_name}:" />
+                    <h:outputText value="#{beanIncidencias.incidencia.solicitanteNombre}" />
+
+                    <h:outputText value="#{msgs.user_surname}:" />
+                    <h:outputText value="#{beanIncidencias.incidencia.solicitanteApellidos}" />
+
+                    <h:outputText value="#{msgs.user_role}:" />
+                    <h:outputText value="#{beanIncidencias.incidencia.solicitanteRol}" />
+                </h:panelGrid>
+            </p:panel>
+
+            <p:panel header="#{msgs.issue_technician}" style="margin-bottom:20px;">
+                <h:panelGrid columns="2" columnClasses="label,value" cellpadding="5">
+                    <h:outputText value="#{msgs.user_dni}:" />
+                    <h:outputText value="#{beanIncidencias.incidencia.tecnicoDni}" />
+
+                    <h:outputText value="#{msgs.user_name}:" />
+                    <h:outputText value="#{beanIncidencias.incidencia.tecnicoNombre}" />
+
+                    <h:outputText value="#{msgs.user_surname}:" />
+                    <h:outputText value="#{beanIncidencias.incidencia.tecnicoApellidos}" />
+
+                    <h:outputText value="#{msgs.user_role}:" />
+                    <h:outputText value="#{beanIncidencias.incidencia.tecnicoRol}" />
+                </h:panelGrid>
+            </p:panel>
+
+            <p:panel header="#{msgs.tab_history}" style="margin-bottom:20px;">
+                <p:dataTable value="#{beanIncidencias.incidencia.historialEstados}" var="estado"
+                             emptyMessage="#{msgs.empty_states}">
+                    <p:column headerText="#{msgs.history_date}">
+                        <h:outputText value="#{estado.fecha}" />
+                    </p:column>
+                    <p:column headerText="#{msgs.history_oldState}">
+                        <h:outputText value="#{estado.estadoAnterior.toString()}" />
+                    </p:column>
+                    <p:column headerText="#{msgs.history_newState}">
+                        <h:outputText value="#{estado.estadoNuevo.toString()}" />
+                    </p:column>
+                </p:dataTable>
+            </p:panel>
+
+            <p:panel header="#{msgs.tab_comments}">
+                <p:dataTable value="#{beanIncidencias.incidencia.comentarios}" var="comentario"
+                             emptyMessage="#{msgs.empty_comments}">
+                    <p:column headerText="#{msgs.comment_author}">
+                        <h:outputText value="#{comentario.autor}" />
+                    </p:column>
+                    <p:column headerText="#{msgs.comment_date}">
+                        <h:outputText value="#{comentario.fecha}" />
+                    </p:column>
+                    <p:column headerText="#{msgs.comment_message}">
+                        <h:outputText value="#{comentario.mensaje}" />
+                    </p:column>
+                </p:dataTable>
+            </p:panel>
+
+        </h:form>
+    </ui:define>
+</ui:composition>

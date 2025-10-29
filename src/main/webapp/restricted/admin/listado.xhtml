@@ -17,18 +17,13 @@
                 <p:column><f:facet name="header">#{msgs.history_currentState}</f:facet>#{incidencia.estadoActual.toString()}</p:column>
                 <p:column><f:facet name="header">#{msgs.issue_category}</f:facet>#{incidencia.categoria}</p:column>
 
-                <!--
-                <p:column><f:facet name="header">#{msgs.header_baja}</f:facet> 
-                    <p:commandLink action="#{beanIncidencias.baja}" value="#{msgs.link_baja}" inmediate="true" update="tablaListado">  
+                
+                <p:column>
+                    <f:facet name="header">#{msgs.detalle}</f:facet> 
+                    <p:commandLink action="detalle" value="#{msgs.detalle}" inmediate="true" update="tablaListado">  
                         <f:setPropertyActionListener target="#{beanIncidencias.incidencia}" value="#{incidencia}"/>  
                     </p:commandLink>  
                 </p:column>
-
-                <p:column><f:facet name="header">#{msgs.header_editar}</f:facet>  
-                    <p:commandLink action="editar" value="#{msgs.link_editar}">  
-                        <f:setPropertyActionListener target="#{beanIncidencias.incidencia}" value="#{incidencia}"/>  
-                    </p:commandLink>  
-                </p:column>-->
                 
             </p:dataTable>
         </h:form> 
