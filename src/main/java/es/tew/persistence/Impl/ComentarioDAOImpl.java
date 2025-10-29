@@ -105,4 +105,32 @@ public class ComentarioDAOImpl implements ComentarioDAO {
         return comentarios;
     }
     
+    @Override
+    public List<Comentario> getByIncidenciaId(int incidenciaId) {
+        // Retrieve Comentario records for a specific INCIDENCIA from the database
+        List<Comentario> comentarios = DBHelper.executeQuery(con -> {
+            List<Comentario> result = new ArrayList<>();
+            String sql = "SELECT * FROM " + TABLE_NAME + " WHERE INCIDENCIA = ?";
+            
+            try (PreparedStatement stmt = con.prepareStatement(sql)) {
+                stmt.setInt(1, incidenciaId);
+                try (ResultSet rs = stmt.executeQuery()) {
+                    while (rs.next()) {
+                        Timestamp tmp = rs.getTimestamp("FECHA");
+                        result.add(new Comentario(
+                            rs.getInt("ID"),
+                            rs.getInt("INCIDENCIA"),
+                            rs.getString("AUTOR"),
+                            tmp != null ? tmp.toLocalDateTime() : null,
+                            rs.getString("MENSAJE")
+                        ));
+                    }
+                }
+            }
+            return result;
+        });
+
+        return comentarios;
+    }
+
 }
