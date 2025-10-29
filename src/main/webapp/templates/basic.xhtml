@@ -18,6 +18,9 @@
             <h:form> 
                 <p:menubar> 
                     <p:menuitem value="TEW16"> </p:menuitem>
+                    <p:menuitem value="#{msgs.menu_login}" action="login" actionListener="#{beanLogin.iniciaUser}"></p:menuitem>
+
+                    <ui:insert name="nav"></ui:insert>
 
                     <f:facet name="options"> 
                         <h:commandLink value="#{msgs.enlaceIdiomaES}" 
