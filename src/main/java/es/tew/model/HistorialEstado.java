@@ -1,6 +1,7 @@
 package es.tew.model;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class HistorialEstado {
     public int id;
@@ -34,6 +35,16 @@ public class HistorialEstado {
                 }
             }
             throw new IllegalArgumentException("No enum constant in EstadoIncidencia with nombre " + nombre);
+        }
+
+        public static List<String> toList()
+        {
+            List<String> result = new java.util.ArrayList<>();
+            for (EstadoIncidencia estado : EstadoIncidencia.values())
+            {
+                result.add(estado.toString());
+            }
+            return result;
         }
     }
     

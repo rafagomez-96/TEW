@@ -60,4 +60,10 @@ public class UsuarioServiceImpl implements UsuarioService
     {
         return PersistenceFactory.getUsuarioDAO().getAll();
     }
+
+    @Override
+    public List<Usuario> getAllTecnicos()
+    {
+        return PersistenceFactory.getUsuarioDAO().getAllTecnicos();
+    }
 }

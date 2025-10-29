@@ -126,5 +126,30 @@ public class UsuarioDAOImpl implements UsuarioDAO{
             return usuario;
         });
     }
-    
+
+    @Override
+    public List<Usuario> getAllTecnicos() {
+        List<Usuario> tecnicos = DBHelper.executeQuery(con -> {
+            List<Usuario> result = new ArrayList<>();
+            String sql = "SELECT * FROM " + TABLE_NAME + " WHERE ROL = ?";
+            
+            try (PreparedStatement stmt = con.prepareStatement(sql)) {
+                stmt.setString(1, Usuario.Roles.TECNICO.toString());
+                try (ResultSet rs = stmt.executeQuery()) {
+                    while (rs.next()) {
+                        result.add(new Usuario(
+                            rs.getString("DNI"),
+                            rs.getString("PASSWD"),
+                            Roles.valueOf(rs.getString("ROL")),
+                            rs.getString("NOMBRE"),
+                            rs.getString("APELLIDOS")
+                        ));
+                    }
+                }
+            }
+            return result;
+        });
+
+        return tecnicos;
+    }
 }

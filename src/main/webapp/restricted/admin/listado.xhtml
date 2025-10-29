@@ -6,25 +6,58 @@
     xmlns:p="http://primefaces.org/ui"
     template="/templates/admin.xhtml"
 >
-    <ui:define name="subtitle">Admin</ui:define>
+    <ui:define name="subsubtitle">Listado</ui:define>
 
     <ui:define name="cuerpo">
-        <h:form>
-            <p:dataTable var="incidencia" value="#{beanIncidencias.incidencias}" border="1" id="tablaListado">  
-                <p:column><f:facet name="header">#{msgs.issue_title}</f:facet>#{incidencia.titulo}</p:column>  
-                <p:column><f:facet name="header">#{msgs.issue_creationDate}</f:facet>#{incidencia.fechaCreacion}</p:column>
-                <p:column><f:facet name="header">#{msgs.history_lastUpdate}</f:facet>#{incidencia.ultimaModificacion}</p:column>
-                <p:column><f:facet name="header">#{msgs.history_currentState}</f:facet>#{incidencia.estadoActual.toString()}</p:column>
-                <p:column><f:facet name="header">#{msgs.issue_category}</f:facet>#{incidencia.categoria}</p:column>
+        <h:form id="formIncidencias">
+            
+            <!-- Filtros -->
+            <h:panelGrid columns="6" cellpadding="5">
+                <h:outputLabel for="tecnico" value="#{msgs.issue_technician}" />
+                <p:selectOneMenu id="tecnico" value="#{beanIncidencias.dnitecnicoSeleccionado}">
+                    <f:selectItem itemLabel="#{msgs.todos}" itemValue="" />
+                    <f:selectItems value="#{beanIncidencias.tecnicos}" var="tec" itemLabel="#{tec.nombre} #{tec.apellidos}" itemValue="#{tec.dni}" />
+                </p:selectOneMenu>
 
-                
+                <h:outputLabel for="estado" value="#{msgs.history_currentState}" />
+                <p:selectOneMenu id="estado" value="#{beanIncidencias.estadoSeleccionado}">
+                    <f:selectItem itemLabel="#{msgs.todos}" itemValue="" />
+                    <f:selectItems value="#{beanIncidencias.estados}" var="est" itemLabel="#{est}" itemValue="#{est}" />
+                </p:selectOneMenu>
+
+                <p:commandButton value="#{msgs.aplicar}" actionListener="#{beanIncidencias.filtrarIncidencias}" update="tablaListado" />
+                <p:commandButton value="#{msgs.limpiar}" actionListener="#{beanIncidencias.resetFiltros}" update="tecnico estado tablaListado" process="@this" />
+            </h:panelGrid>
+
+            <!-- Tabla de incidencias -->
+            <p:dataTable var="incidencia" value="#{beanIncidencias.incidenciasFiltradas}" border="1" id="tablaListado">  
+                <p:column>
+                    <f:facet name="header">#{msgs.issue_title}</f:facet>
+                    #{incidencia.titulo}
+                </p:column>  
+                <p:column>
+                    <f:facet name="header">#{msgs.issue_creationDate}</f:facet>
+                    #{incidencia.fechaCreacion}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{msgs.history_lastUpdate}</f:facet>
+                    #{incidencia.ultimaModificacion}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{msgs.history_currentState}</f:facet>
+                    #{incidencia.estadoActual.toString()}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{msgs.issue_category}</f:facet>
+                    #{incidencia.categoria}
+                </p:column>
+
                 <p:column>
                     <f:facet name="header">#{msgs.detalle}</f:facet> 
                     <p:commandLink action="detalle" value="#{msgs.detalle}" inmediate="true" update="tablaListado">  
                         <f:setPropertyActionListener target="#{beanIncidencias.incidencia}" value="#{incidencia}"/>  
                     </p:commandLink>  
                 </p:column>
-                
             </p:dataTable>
         </h:form> 
     </ui:define>
