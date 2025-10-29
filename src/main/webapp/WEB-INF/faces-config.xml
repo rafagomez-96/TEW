@@ -11,22 +11,100 @@
    <!-- Write your navigation rules here. You are encouraged to use CDI for
       creating @Named managed beans. -->
 
+   <!--
+      ================================================================================
+
+      LOGIN MANAGEMENT
+
+      ================================================================================
+   -->
+
+   <navigation-rule>  
+      <from-view-id>*</from-view-id>   
+      <navigation-case>  
+         <from-outcome>login</from-outcome>  
+         <to-view-id>/login.xhtml</to-view-id>  
+         <redirect/> 
+      </navigation-case>
+      <navigation-case>  
+         <from-outcome>logout</from-outcome>  
+         <to-view-id>/login.xhtml</to-view-id>  
+         <redirect/> 
+      </navigation-case>
+   </navigation-rule>
+
+   <navigation-rule>  
+      <from-view-id>/login.xhtml</from-view-id>  
+      <navigation-case>  
+         <from-action>#{beanLogin.login}</from-action>  
+         <from-outcome>admin</from-outcome>  
+         <to-view-id>/restricted/admin/index.xhtml</to-view-id>  
+         <redirect/> 
+      </navigation-case>
+      <navigation-case>  
+         <from-action>#{beanLogin.login}</from-action>  
+         <from-outcome>tecnico</from-outcome>  
+         <to-view-id>/restricted/tecnico/index.xhtml</to-view-id>  
+         <redirect/> 
+      </navigation-case>
+      <navigation-case>  
+         <from-action>#{beanLogin.login}</from-action>  
+         <from-outcome>user</from-outcome>  
+         <to-view-id>/restricted/user/index.xhtml</to-view-id>  
+         <redirect/> 
+      </navigation-case>
+   </navigation-rule>
+
+
+   <!--
+      ================================================================================
+
+      
+
+      ================================================================================
+   -->
    <navigation-rule>  
       <from-view-id>*</from-view-id>   
       <navigation-case>  
          <from-action>#{beanTest.listado}</from-action>  
          <from-outcome>exito</from-outcome>  
          <to-view-id>/test.xhtml</to-view-id> 
-         <redirect/> 
-      </navigation-case>  
-      <navigation-case>  
-         <from-outcome>error</from-outcome>  
-         <to-view-id>/error/500.xhtml</to-view-id>  
-         <redirect/> 
-      </navigation-case>  
-   </navigation-rule> 
+         <redirect/>
+      </navigation-case>
+   </navigation-rule>
 
-   <!-- i18N -->
+   <!--
+      ================================================================================
+
+      ERROR HANDLING
+
+      ================================================================================
+   -->
+   <navigation-rule> 
+      <from-view-id>*</from-view-id> 
+      <navigation-case> 
+         <from-outcome>error</from-outcome> 
+         <to-view-id>/error/500.xhtml</to-view-id>  
+      </navigation-case>
+   </navigation-rule>
+
+   <navigation-rule> 
+      <from-view-id>*</from-view-id> 
+      <navigation-case> 
+         <from-outcome>noaccess</from-outcome> 
+         <to-view-id>/error/403.xhtml</to-view-id>  
+      </navigation-case>
+   </navigation-rule>
+
+   
+
+   <!--
+      ================================================================================
+
+      i18N
+
+      ================================================================================
+   -->
    <application>  
       <resource-bundle>  
          <base-name>messages</base-name>  

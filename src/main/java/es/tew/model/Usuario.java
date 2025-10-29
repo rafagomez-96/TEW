@@ -6,6 +6,13 @@ public class Usuario {
     public String rol;
     public String nombre;
     public String apellidos;
+    
+    public class Roles
+    {
+        public static final String ADMIN = "admin";
+        public static final String TECNICO = "tecnico";
+        public static final String USER = "user";
+    }
 
     public Usuario() {}
 

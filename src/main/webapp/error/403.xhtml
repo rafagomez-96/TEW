@@ -1,0 +1,22 @@
+<ui:composition
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    template="/templates/basic.xhtml"
+>
+    <ui:define name="subtitle">Acceso Denegado - 403</ui:define>
+
+    <ui:define name="cuerpo">
+        <h:panelGroup style="text-align:center; margin-top:100px;">
+            <h1 style="font-size:72px; color:#e74c3c;">403</h1>
+            <h2>Acceso Denegado</h2>
+            <h3>No tienes permisos para acceder a esta página.</h3>
+            <p>Si crees que esto es un error, contacta con el administrador.</p>
+            <h:form>
+                <h:commandButton value="Volver al Login" action="login" styleClass="ui-button ui-button-primary"/>
+            </h:form>
+        </h:panelGroup>
+    </ui:define>
+</ui:composition>

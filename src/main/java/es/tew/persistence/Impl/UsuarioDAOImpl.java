@@ -102,5 +102,28 @@ public class UsuarioDAOImpl implements UsuarioDAO{
         // Return the list of Comentario objects
         return usuarios;
     }
+
+    @Override
+    public Usuario getByDni(String dni) {
+        return DBHelper.executeQuery(con -> {
+            Usuario usuario = null;
+            String sql = "SELECT * FROM " + TABLE_NAME + " WHERE DNI = ?";
+            try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+                pstmt.setString(1, dni);
+                try (ResultSet rs = pstmt.executeQuery()) {
+                    if (rs.next()) {
+                        usuario = new Usuario(
+                            rs.getString("DNI"),
+                            rs.getString("PASSWD"),
+                            rs.getString("ROL"),
+                            rs.getString("NOMBRE"),
+                            rs.getString("APELLIDOS")
+                        );
+                    }
+                }
+            }
+            return usuario;
+        });
+    }
     
 }

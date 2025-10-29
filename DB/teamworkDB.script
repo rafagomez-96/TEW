@@ -51,9 +51,15 @@ GRANT DBA TO SA
 SET SCHEMA SYSTEM_LOBS
 INSERT INTO BLOCKS VALUES(0,2147483647,0)
 SET SCHEMA PUBLIC
-INSERT INTO USUARIOS VALUES('12345678A','admin','administrador','Diego','Hern\u00e1ndez');
-INSERT INTO USUARIOS VALUES('87654321B','user1','usuario','Elena','Jim\u00e9nez');
-INSERT INTO USUARIOS VALUES('11122233C','tecnico','tecnico','Sergio','Keller');
+INSERT INTO USUARIOS VALUES('12345678Z','admin','admin','admin','1');
+INSERT INTO USUARIOS VALUES('10000001S','tecnico1','tecnico','tecnico','1');
+INSERT INTO USUARIOS VALUES('10000002Q','tecnico2','tecnico','tecnico','2');
+INSERT INTO USUARIOS VALUES('10000003V','tecnico3','tecnico','tecnico','3');
+INSERT INTO USUARIOS VALUES('10001001A','user1','user','user','1');
+INSERT INTO USUARIOS VALUES('10001002G','user2','user','user','2');
+INSERT INTO USUARIOS VALUES('10001003M','user3','user','user','3');
+INSERT INTO USUARIOS VALUES('10001004Y','user4','user','user','4');
+INSERT INTO USUARIOS VALUES('10001005F','user5','user','user','5');
 INSERT INTO INCIDENCIAS VALUES(0,'Problema VPN','No se puede conectar a la VPN de la empresa','2025-10-01 09:30:00.000000','Internet','10002001H','10002003K');
 INSERT INTO INCIDENCIAS VALUES(1,'Tel\u00e9fono no carga','El tel\u00e9fono IP se queda en pantalla de inicio','2025-10-02 11:15:00.000000','Telefon\u00eda','10002002J','10002003K');
 INSERT INTO INCIDENCIAS VALUES(2,'Error en Excel','No se pueden abrir hojas de c\u00e1lculo','2025-10-03 08:45:00.000000','Ordenador','10002001H','10002003K');
