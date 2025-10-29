@@ -12,114 +12,114 @@
     <ui:define name="cuerpo">
         <h:form id="formbeanTest">
 
-            <!-- Button to load the lists -->
-            <h:commandButton value="Cargar Listado" action="#{beanTest.listado}" />
+            <!-- Botón para cargar listado -->
+            <h:commandButton value="#{msgs.button_loadList}" action="#{beanTest.listado}" />
 
             <p:tabView dynamic="true" cache="false">
 
                 <!-- TAB: Comentarios -->
-                <p:tab title="Comentarios">
+                <p:tab title="#{msgs.tab_comments}">
                     <p:dataTable var="comentario" value="#{beanTest.comentarios}" border="1" id="tablaComentarios">
                         <p:column>
-                            <f:facet name="header">ID</f:facet>
+                            <f:facet name="header">#{msgs.comment_id}</f:facet>
                             #{comentario.id}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Autor</f:facet>
+                            <f:facet name="header">#{msgs.comment_author}</f:facet>
                             #{comentario.autor}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Fecha</f:facet>
+                            <f:facet name="header">#{msgs.comment_date}</f:facet>
                             #{comentario.fecha}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Mensaje</f:facet>
+                            <f:facet name="header">#{msgs.comment_message}</f:facet>
                             #{comentario.mensaje}
                         </p:column>
                     </p:dataTable>
                 </p:tab>
 
-                <!-- TAB: HistorialEstados -->
-                <p:tab title="Historial de Estados">
+                <!-- TAB: Historial de Estados -->
+                <p:tab title="#{msgs.tab_history}">
                     <p:dataTable var="historial" value="#{beanTest.historialEstados}" border="1" id="tablaHistorial">
                         <p:column>
-                            <f:facet name="header">ID</f:facet>
+                            <f:facet name="header">#{msgs.history_id}</f:facet>
                             #{historial.id}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Incidencia</f:facet>
+                            <f:facet name="header">#{msgs.history_issue}</f:facet>
                             #{historial.incidencia}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Fecha</f:facet>
+                            <f:facet name="header">#{msgs.history_date}</f:facet>
                             #{historial.fecha}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Estado Anterior</f:facet>
+                            <f:facet name="header">#{msgs.history_oldState}</f:facet>
                             #{historial.estadoAnterior}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Estado Nuevo</f:facet>
+                            <f:facet name="header">#{msgs.history_newState}</f:facet>
                             #{historial.estadoNuevo}
                         </p:column>
                     </p:dataTable>
                 </p:tab>
 
                 <!-- TAB: Incidencias -->
-                <p:tab title="Incidencias">
+                <p:tab title="#{msgs.tab_issues}">
                     <p:dataTable var="incidencia" value="#{beanTest.incidencias}" border="1" id="tablaIncidencias">
                         <p:column>
-                            <f:facet name="header">ID</f:facet>
+                            <f:facet name="header">#{msgs.issue_id}</f:facet>
                             #{incidencia.id}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Titulo</f:facet>
+                            <f:facet name="header">#{msgs.issue_title}</f:facet>
                             #{incidencia.titulo}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Descripcion</f:facet>
+                            <f:facet name="header">#{msgs.issue_description}</f:facet>
                             #{incidencia.descripcion}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Fecha de Creacion</f:facet>
+                            <f:facet name="header">#{msgs.issue_creationDate}</f:facet>
                             #{incidencia.fechaCreacion}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Categoria</f:facet>
+                            <f:facet name="header">#{msgs.issue_category}</f:facet>
                             #{incidencia.categoria}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Solicitante</f:facet>
+                            <f:facet name="header">#{msgs.issue_requester}</f:facet>
                             #{incidencia.solicitante}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Tecnico</f:facet>
+                            <f:facet name="header">#{msgs.issue_technician}</f:facet>
                             #{incidencia.tecnico}
                         </p:column>
                     </p:dataTable>
                 </p:tab>
 
                 <!-- TAB: Usuarios -->
-                <p:tab title="Usuarios">
+                <p:tab title="#{msgs.tab_users}">
                     <p:dataTable var="usuario" value="#{beanTest.usuarios}" border="1" id="tablaUsuarios">
                         <p:column>
-                            <f:facet name="header">DNI</f:facet>
+                            <f:facet name="header">#{msgs.user_dni}</f:facet>
                             #{usuario.dni}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Contraseña</f:facet>
+                            <f:facet name="header">#{msgs.user_password}</f:facet>
                             #{usuario.passwd}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Rol</f:facet>
+                            <f:facet name="header">#{msgs.user_role}</f:facet>
                             #{usuario.rol}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Nombre</f:facet>
+                            <f:facet name="header">#{msgs.user_name}</f:facet>
                             #{usuario.nombre}
                         </p:column>
                         <p:column>
-                            <f:facet name="header">Apellidos</f:facet>
+                            <f:facet name="header">#{msgs.user_surname}</f:facet>
                             #{usuario.apellidos}
                         </p:column>
                     </p:dataTable>

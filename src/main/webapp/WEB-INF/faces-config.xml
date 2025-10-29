@@ -26,4 +26,12 @@
       </navigation-case>  
    </navigation-rule> 
 
+   <!-- i18N -->
+   <application>  
+      <resource-bundle>  
+         <base-name>messages</base-name>  
+         <var>msgs</var>  
+      </resource-bundle>  
+   </application> 
+
 </faces-config>

@@ -7,10 +7,10 @@
     xmlns:p="http://primefaces.org/ui"  
     xmlns:ui="http://java.sun.com/jsf/facelets"
 > 
-    <f:view encoding="UTF-8">
+    <f:view encoding="UTF-8" locale="#{settings.locale}">
 
         <h:head> 
-            <title>Gestioneitor - <ui:insert name="subtitle"></ui:insert></title> 
+            <title>TEW16 - <ui:insert name="subtitle"></ui:insert></title> 
             <ui:insert name="head"></ui:insert> <!-- Plantilla. Inserta head -->
         </h:head> 
 
@@ -18,6 +18,15 @@
             <h:form> 
                 <p:menubar> 
                     <p:menuitem value="TEW16"> </p:menuitem>
+
+                    <f:facet name="options"> 
+                        <h:commandLink value="#{msgs.enlaceIdiomaES}" 
+                            actionListener="#{settings.setSpanish}"> 
+                        </h:commandLink> 
+                        <h:commandLink value="#{msgs.enlaceIdiomaEN}" 
+                            actionListener="#{settings.setEnglish}"> 
+                        </h:commandLink> 
+                    </f:facet>
                 </p:menubar> 
             </h:form> 
 
