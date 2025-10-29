@@ -3,6 +3,9 @@ package es.tew.model;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import es.tew.model.HistorialEstado.EstadoIncidencia;
+import es.tew.model.Usuario.Roles;
+
 public class IncidenciaAgregado {
 
     /* Campos Incidencia */
@@ -15,21 +18,21 @@ public class IncidenciaAgregado {
     /* Campos Solicitante */
     public String solicitanteDni;
     public String solicitantePasswd;
-    public String solicitanteRol;
+    public Roles solicitanteRol;
     public String solicitanteNombre;
     public String solicitanteApellidos;
 
     /* Campos Tecnico */
     public String tecnicoDni;
     public String tecnicoPasswd;
-    public String tecnicoRol;
+    public Roles tecnicoRol;
     public String tecnicoNombre;
     public String tecnicoApellidos;
 
     /* Asociados */
     public List<Comentario> comentarios;
     public List<HistorialEstado> historialEstados;
-    public String estadoActual;
+    public EstadoIncidencia estadoActual;
     public LocalDateTime ultimaModificacion;
 
     /* Constructores */
@@ -108,10 +111,10 @@ public class IncidenciaAgregado {
     public void setSolicitantePasswd(String solicitantePasswd) {
         this.solicitantePasswd = solicitantePasswd;
     }
-    public String getSolicitanteRol() {
+    public Roles getSolicitanteRol() {
         return solicitanteRol;
     }
-    public void setSolicitanteRol(String solicitanteRol) {
+    public void setSolicitanteRol(Roles solicitanteRol) {
         this.solicitanteRol = solicitanteRol;
     }
     public String getSolicitanteNombre() {
@@ -138,10 +141,10 @@ public class IncidenciaAgregado {
     public void setTecnicoPasswd(String tecnicoPasswd) {
         this.tecnicoPasswd = tecnicoPasswd;
     }
-    public String getTecnicoRol() {
+    public Roles getTecnicoRol() {
         return tecnicoRol;
     }
-    public void setTecnicoRol(String tecnicoRol) {
+    public void setTecnicoRol(Roles tecnicoRol) {
         this.tecnicoRol = tecnicoRol;
     }
     public String getTecnicoNombre() {
@@ -169,11 +172,11 @@ public class IncidenciaAgregado {
         this.historialEstados = historialEstados;
     }
 
-    public String getEstadoActual() {
+    public EstadoIncidencia getEstadoActual() {
         return estadoActual;
     }
 
-    public void setEstadoActual(String estadoActual) {
+    public void setEstadoActual(EstadoIncidencia estadoActual) {
         this.estadoActual = estadoActual;
     }
 

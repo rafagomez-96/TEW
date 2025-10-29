@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import es.tew.model.Usuario;
+import es.tew.model.Usuario.Roles;
 import es.tew.persistence.DAO.UsuarioDAO;
 import es.tew.persistence.Utils.DBHelper;
 
@@ -26,7 +27,7 @@ public class UsuarioDAOImpl implements UsuarioDAO{
             ) {
                 ps.setString(1, data.getDni());
                 ps.setString(2, data.getPasswd());
-                ps.setString(3, data.getRol());
+                ps.setString(3, data.getRol().toString());
                 ps.setString(4, data.getNombre());
                 ps.setString(5, data.getApellidos());
             
@@ -48,7 +49,7 @@ public class UsuarioDAOImpl implements UsuarioDAO{
             ) {
                 ps.setString(1, data.getDni());
                 ps.setString(2, data.getPasswd());
-                ps.setString(3, data.getRol());
+                ps.setString(3, data.getRol().toString());
                 ps.setString(4, data.getNombre());
                 ps.setString(5, data.getApellidos());
 
@@ -90,7 +91,7 @@ public class UsuarioDAOImpl implements UsuarioDAO{
                     result.add(new Usuario(
                         rs.getString("DNI"),
                         rs.getString("PASSWD"),
-                        rs.getString("ROL"),
+                        Roles.valueOf(rs.getString("ROL")),
                         rs.getString("NOMBRE"),
                         rs.getString("APELLIDOS")
                     ));
@@ -115,7 +116,7 @@ public class UsuarioDAOImpl implements UsuarioDAO{
                         usuario = new Usuario(
                             rs.getString("DNI"),
                             rs.getString("PASSWD"),
-                            rs.getString("ROL"),
+                            Roles.valueOf(rs.getString("ROL")),
                             rs.getString("NOMBRE"),
                             rs.getString("APELLIDOS")
                         );

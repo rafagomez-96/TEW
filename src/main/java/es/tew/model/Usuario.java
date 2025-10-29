@@ -3,20 +3,15 @@ package es.tew.model;
 public class Usuario {
     public String dni;
     public String passwd;
-    public String rol;
+    public Roles rol;
     public String nombre;
     public String apellidos;
     
-    public class Roles
-    {
-        public static final String ADMIN = "admin";
-        public static final String TECNICO = "tecnico";
-        public static final String USER = "user";
-    }
+    public enum Roles { ADMIN, TECNICO, USER }
 
     public Usuario() {}
 
-    public Usuario(String dni, String passwd, String rol, String nombre, String apellidos)
+    public Usuario(String dni, String passwd, Roles rol, String nombre, String apellidos)
     {
         this.dni = dni;
         this.passwd = passwd;
@@ -41,11 +36,11 @@ public class Usuario {
         this.passwd = passwd;
     }
 
-    public String getRol() {
+    public Roles getRol() {
         return rol;
     }
 
-    public void setRol(String rol) {
+    public void setRol(Roles rol) {
         this.rol = rol;
     }
 

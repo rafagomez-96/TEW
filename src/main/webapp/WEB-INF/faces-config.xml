@@ -37,19 +37,19 @@
       <from-view-id>/login.xhtml</from-view-id>  
       <navigation-case>  
          <from-action>#{beanLogin.login}</from-action>  
-         <from-outcome>admin</from-outcome>  
+         <from-outcome>ADMIN</from-outcome>  
          <to-view-id>/restricted/admin/index.xhtml</to-view-id>  
          <redirect/> 
       </navigation-case>
       <navigation-case>  
          <from-action>#{beanLogin.login}</from-action>  
-         <from-outcome>tecnico</from-outcome>  
+         <from-outcome>TECNICO</from-outcome>  
          <to-view-id>/restricted/tecnico/index.xhtml</to-view-id>  
          <redirect/> 
       </navigation-case>
       <navigation-case>  
          <from-action>#{beanLogin.login}</from-action>  
-         <from-outcome>user</from-outcome>  
+         <from-outcome>USER</from-outcome>  
          <to-view-id>/restricted/user/index.xhtml</to-view-id>  
          <redirect/> 
       </navigation-case>

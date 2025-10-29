@@ -52,7 +52,7 @@ public class BeanLogin implements Serializable {
             session.put("LOGGEDIN_USER", user);
 
             System.out.println("Login success for user: " + user.getDni() + " | Outcome: " + user.getRol()); //DEBUG
-            return user.getRol();
+            return user.getRol().toString();
 
         } catch (Exception e) {
             System.err.println(e.getMessage());

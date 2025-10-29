@@ -14,7 +14,7 @@
                 <p:column><f:facet name="header">#{msgs.issue_title}</f:facet>#{incidencia.titulo}</p:column>  
                 <p:column><f:facet name="header">#{msgs.issue_creationDate}</f:facet>#{incidencia.fechaCreacion}</p:column>
                 <p:column><f:facet name="header">#{msgs.history_lastUpdate}</f:facet>#{incidencia.ultimaModificacion}</p:column>
-                <p:column><f:facet name="header">#{msgs.history_currentState}</f:facet>#{incidencia.estadoActual}</p:column>
+                <p:column><f:facet name="header">#{msgs.history_currentState}</f:facet>#{incidencia.estadoActual.toString()}</p:column>
                 <p:column><f:facet name="header">#{msgs.issue_category}</f:facet>#{incidencia.categoria}</p:column>
 
                 <!--

@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import es.tew.model.HistorialEstado;
+import es.tew.model.HistorialEstado.EstadoIncidencia;
 import es.tew.persistence.DAO.HistorialEstadoDAO;
 import es.tew.persistence.Utils.DBHelper;
 
@@ -27,8 +28,8 @@ public class HistorialEstadosDAOImpl implements HistorialEstadoDAO {
             ) {
                 ps.setInt(1, data.getIncidencia());
                 ps.setTimestamp(2, java.sql.Timestamp.valueOf(data.getFecha()));
-                ps.setString(3, data.getEstadoAnterior());
-                ps.setString(4, data.getEstadoNuevo());
+                ps.setString(3, data.getEstadoAnterior().toString());
+                ps.setString(4, data.getEstadoNuevo().toString());
             
                 ps.executeUpdate();
                 return null;
@@ -48,8 +49,8 @@ public class HistorialEstadosDAOImpl implements HistorialEstadoDAO {
             ) {
                 ps.setInt(1, data.getIncidencia());
                 ps.setTimestamp(2, java.sql.Timestamp.valueOf(data.getFecha()));
-                ps.setString(3, data.getEstadoAnterior());
-                ps.setString(4, data.getEstadoNuevo());
+                ps.setString(3, data.getEstadoAnterior().toString());
+                ps.setString(4, data.getEstadoNuevo().toString());
 
                 ps.executeUpdate();
                 return null;
@@ -91,8 +92,8 @@ public class HistorialEstadosDAOImpl implements HistorialEstadoDAO {
                         rs.getInt("ID"),
                         rs.getInt("INCIDENCIA"),
                         tmp != null ? tmp.toLocalDateTime(): null,
-                        rs.getString("ESTADO_ANTERIOR"),
-                        rs.getString("ESTADO_NUEVO")
+                        EstadoIncidencia.fromString(rs.getString("ESTADO_ANTERIOR")),
+                        EstadoIncidencia.fromString(rs.getString("ESTADO_NUEVO"))
                     ));
                 }
             }
@@ -119,8 +120,8 @@ public class HistorialEstadosDAOImpl implements HistorialEstadoDAO {
                             rs.getInt("ID"),
                             rs.getInt("INCIDENCIA"),
                             tmp != null ? tmp.toLocalDateTime(): null,
-                            rs.getString("ESTADO_ANTERIOR"),
-                            rs.getString("ESTADO_NUEVO")
+                            EstadoIncidencia.fromString(rs.getString("ESTADO_ANTERIOR")),
+                            EstadoIncidencia.fromString(rs.getString("ESTADO_NUEVO"))
                         ));
                     }
                 }
@@ -147,8 +148,8 @@ public class HistorialEstadosDAOImpl implements HistorialEstadoDAO {
                             rs.getInt("ID"),
                             rs.getInt("INCIDENCIA"),
                             tmp != null ? tmp.toLocalDateTime() : null,
-                            rs.getString("ESTADO_ANTERIOR"),
-                            rs.getString("ESTADO_NUEVO")
+                            EstadoIncidencia.fromString(rs.getString("ESTADO_ANTERIOR")),
+                            EstadoIncidencia.fromString(rs.getString("ESTADO_NUEVO"))
                         ));
                     }
                 }

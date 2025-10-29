@@ -9,6 +9,7 @@ import es.tew.infrastructure.PersistenceFactory;
 import es.tew.model.HistorialEstado;
 import es.tew.model.Incidencia;
 import es.tew.model.IncidenciaAgregado;
+import es.tew.model.HistorialEstado.EstadoIncidencia;
 
 public class IncidenciaServiceImpl implements IncidenciaService
 {
@@ -98,7 +99,7 @@ public class IncidenciaServiceImpl implements IncidenciaService
             // 6. Establecer el estado actual y la última modificación
             if (historial.isEmpty())
             {
-                nuevo.setEstadoActual("Sin estado");
+                nuevo.setEstadoActual(EstadoIncidencia.ABIERTA);
                 nuevo.setUltimaModificacion(incidencia.getFechaCreacion());
             } else {
                 HistorialEstado latest = historial.get(historial.size() - 1);
