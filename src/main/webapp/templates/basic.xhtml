@@ -18,7 +18,10 @@
             <h:form> 
                 <p:menubar> 
                     <p:menuitem value="TEW16"> </p:menuitem>
-                    <p:menuitem value="#{msgs.menu_login}" action="login" actionListener="#{beanLogin.iniciaUser}"></p:menuitem>
+
+                    <!-- Login y Logout -->
+                    <p:menuitem value="#{msgs.menu_login}"  action="#{beanLogin.login}"  actionListener="#{beanLogin.iniciaUser}" rendered="#{!beanLogin.isLogged()}"></p:menuitem>
+                    <p:menuitem value="#{msgs.menu_logout}" action="#{beanLogin.logout}" actionListener="#{beanLogin.iniciaUser}" rendered="#{beanLogin.isLogged()}" ></p:menuitem>
 
                     <ui:insert name="nav"></ui:insert>
 
