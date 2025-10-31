@@ -70,14 +70,14 @@
       <navigation-case>  
          <from-action>#{beanIncidencias.listarIncidencias}</from-action>  
          <from-outcome>exito</from-outcome>  
-         <to-view-id>/restricted/listado.xhtml</to-view-id> 
+         <to-view-id>/restricted/listadoIncidencias.xhtml</to-view-id> 
          <redirect/>
       </navigation-case>
    </navigation-rule>
 
    <!-- Detalle de Incidencias -->
    <navigation-rule>  
-      <from-view-id>/restricted/listado.xhtml</from-view-id>   
+      <from-view-id>/restricted/listadoIncidencias.xhtml</from-view-id>   
       <navigation-case>  
          <from-action>#{beanIncidencias.mostrarDetalle}</from-action>  
          <from-outcome>exito</from-outcome>  
