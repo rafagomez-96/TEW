@@ -20,10 +20,12 @@
                     <p:menuitem value="TEW16"> </p:menuitem>
 
                     <!-- Login y Logout -->
-                    <p:menuitem value="#{msgs.menu_login}"  action="#{beanLogin.login}"  actionListener="#{beanLogin.iniciaUser}" rendered="#{!beanLogin.isLogged()}"></p:menuitem>
-                    <p:menuitem value="#{msgs.menu_logout}" action="#{beanLogin.logout}" actionListener="#{beanLogin.iniciaUser}" rendered="#{beanLogin.isLogged()}" ></p:menuitem>
+                    <p:menuitem value="#{msgs.menu_login}"  action="#{beanLogin.login}"  actionListener="#{beanLogin.iniciaUser}" rendered="#{!beanLogin.isLogged()}" icon="pi pi-sign-out"></p:menuitem>
+                    <p:menuitem value="#{msgs.menu_logout}" action="#{beanLogin.logout}" actionListener="#{beanLogin.iniciaUser}" rendered="#{beanLogin.isLogged()}"  icon="pi pi-sign-in"></p:menuitem>
 
-                    <ui:insert name="nav"></ui:insert>
+                    <!-- Genericas -->
+                    <p:menuitem value="#{msgs.menu_incidencias}" action="#{beanIncidencias.listar_incidencias}"></p:menuitem>
+
 
                     <f:facet name="options"> 
                         <h:commandLink value="#{msgs.enlaceIdiomaES}" 

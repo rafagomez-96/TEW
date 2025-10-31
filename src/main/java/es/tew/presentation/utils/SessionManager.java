@@ -3,6 +3,7 @@ package es.tew.presentation.utils;
 import java.util.Map;
 
 import es.tew.model.Usuario;
+import es.tew.model.Usuario.Roles;
 import jakarta.faces.context.FacesContext;
 
 public abstract class SessionManager
@@ -24,5 +25,15 @@ public abstract class SessionManager
     { 
         Map<String, Object> session = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();  
         session.put(SESSION_USER_KEY, user);
+    }
+
+    public static Roles getSessionUserRole() throws Exception
+    {
+        Usuario user = getSessionUser();
+        if (user != null)
+        {
+            return user.getRol();
+        }
+        return null;
     }
 }

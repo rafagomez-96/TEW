@@ -15,21 +15,20 @@ import jakarta.inject.Named;
 
 @Named("beanLogin") 
 @SessionScoped 
-public class BeanLogin implements Serializable {
+public class BeanLogin implements Serializable
+{
     private final UsuarioService userService = ServiceFactory.getUsuarioService(); 
-    private Usuario user = new Usuario(); 
-
-    public Usuario getUser() { 
-        return user; 
-    }
-
-    public void setUser(Usuario user) { 
-        this.user = user; 
-    }
+    private Usuario user = new Usuario();
 
     public void iniciaUser() { 
         user = new Usuario(); 
     }
+
+    /* ================================================================================
+     * 
+     *      LOGIN Y LOGOUT
+     * 
+     */
 
     public String login()
     { 
@@ -69,6 +68,12 @@ public class BeanLogin implements Serializable {
         }
     }
 
+    /* ================================================================================
+     * 
+     *      COMPROBACIONES
+     * 
+     */
+
     public boolean isLogged()
     {
         try
@@ -76,5 +81,46 @@ public class BeanLogin implements Serializable {
             return SessionManager.getSessionUser() != null; 
         }
         catch (Exception e) { return false; }
+    }
+
+    public boolean isRolAdmin()
+    {
+        try
+        {
+            return SessionManager.getSessionUserRole() == Usuario.Roles.ADMIN; 
+        }
+        catch (Exception e) { return false; }
+    }
+
+    public boolean isRolTecnico()
+    {
+        try
+        {
+            return SessionManager.getSessionUserRole() == Usuario.Roles.TECNICO; 
+        }
+        catch (Exception e) { return false; }
+    }
+
+    public boolean isRolUsuario()
+    {
+        try
+        {
+            return SessionManager.getSessionUserRole() == Usuario.Roles.USER; 
+        }
+        catch (Exception e) { return false; }
+    }
+
+    /* ================================================================================
+     * 
+     *      GETTERS & SETTERS
+     * 
+     */
+
+    public Usuario getUser() { 
+        return user; 
+    }
+
+    public void setUser(Usuario user) { 
+        this.user = user; 
     }
 }

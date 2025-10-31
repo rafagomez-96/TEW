@@ -4,8 +4,9 @@ import java.util.List;
 
 import es.tew.model.Incidencia;
 
-public interface IncidenciaDAO extends GenericDAO<Incidencia> {
-
-    List<Incidencia> getOrderedByCreationDate();
-    // TODO. any specific methods for Incidencia if needed
+public interface IncidenciaDAO extends GenericDAO<Incidencia>
+{
+    public List<Incidencia> getAllOrderedByCreationDate();
+    public List<Incidencia> getByTecnicoOrderedByCreationDate(String dnitecnico);
+    public List<Incidencia> getBySolicitanteOrderedByCreationDate(String dniesolicitante);
 }

@@ -68,18 +68,18 @@
    <navigation-rule>  
       <from-view-id>*</from-view-id>   
       <navigation-case>  
-         <from-action>#{beanIncidencias.listar_admin}</from-action>  
+         <from-action>#{beanIncidencias.listar_incidencias}</from-action>  
          <from-outcome>exito</from-outcome>  
-         <to-view-id>/restricted/admin/listado.xhtml</to-view-id> 
+         <to-view-id>/restricted/listado.xhtml</to-view-id> 
          <redirect/>
       </navigation-case>
    </navigation-rule>
 
    <navigation-rule>  
-      <from-view-id>/restricted/admin/listado.xhtml</from-view-id>   
+      <from-view-id>/restricted/listado.xhtml</from-view-id>   
       <navigation-case>  
          <from-outcome>detalle</from-outcome>  
-         <to-view-id>/restricted/admin/detalle.xhtml</to-view-id>  
+         <to-view-id>/restricted/detalle.xhtml</to-view-id>  
          <redirect/> 
       </navigation-case> 
    </navigation-rule>

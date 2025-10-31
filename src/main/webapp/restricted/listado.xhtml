@@ -4,15 +4,15 @@
     xmlns:f="http://java.sun.com/jsf/core"
     xmlns:ui="http://java.sun.com/jsf/facelets"
     xmlns:p="http://primefaces.org/ui"
-    template="/templates/admin.xhtml"
+    template="/templates/basic.xhtml"
 >
-    <ui:define name="subsubtitle">Listado</ui:define>
+    <ui:define name="subsubtitle">Incidencias</ui:define>
 
     <ui:define name="cuerpo">
         <h:form id="formIncidencias">
             
-            <!-- Filtros -->
-            <h:panelGrid columns="6" cellpadding="5">
+            <!-- Filtros (Solo para admin) -->
+            <h:panelGrid columns="6" cellpadding="5" rendered="#{beanLogin.isRolAdmin()}">
                 <h:outputLabel for="tecnico" value="#{msgs.issue_technician}" />
                 <p:selectOneMenu id="tecnico" value="#{beanIncidencias.dnitecnicoSeleccionado}">
                     <f:selectItem itemLabel="#{msgs.todos}" itemValue="" />
@@ -30,7 +30,7 @@
             </h:panelGrid>
 
             <!-- Tabla de incidencias -->
-            <p:dataTable var="incidencia" value="#{beanIncidencias.incidenciasFiltradas}" border="1" id="tablaListado">  
+            <p:dataTable var="incidencia" value="#{beanIncidencias.incidenciasMostradas}" border="1" id="tablaListado">  
                 <p:column>
                     <f:facet name="header">#{msgs.issue_title}</f:facet>
                     #{incidencia.titulo}
@@ -39,7 +39,7 @@
                     <f:facet name="header">#{msgs.issue_creationDate}</f:facet>
                     #{incidencia.fechaCreacion}
                 </p:column>
-                <p:column>
+                <p:column rendered="#{beanLogin.isRolAdmin()}">
                     <f:facet name="header">#{msgs.history_lastUpdate}</f:facet>
                     #{incidencia.ultimaModificacion}
                 </p:column>

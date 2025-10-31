@@ -8,9 +8,10 @@ import es.tew.business.Interfaces.IncidenciaService;
 import es.tew.business.Interfaces.UsuarioService;
 import es.tew.infrastructure.ServiceFactory;
 import es.tew.model.HistorialEstado.EstadoIncidencia;
+import es.tew.presentation.utils.SessionManager;
 import es.tew.model.IncidenciaAgregado;
 import es.tew.model.Usuario;
-import jakarta.enterprise.context.SessionScoped; 
+import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Named;
 
 @Named("beanIncidencias") 
@@ -20,20 +21,84 @@ public class BeanIncidencias implements java.io.Serializable
     private final IncidenciaService incidenciaService = ServiceFactory.getIncidenciaService(); 
     private final UsuarioService usuarioService = ServiceFactory.getUsuarioService();
 
-    private List<IncidenciaAgregado> incidencias;
-    private IncidenciaAgregado incidencia;
+    private List<IncidenciaAgregado> incidencias; // Incidencias enviadas al cliente (listado)
+    private List<IncidenciaAgregado> incidenciasMostradas; // Incidencias mostradas en la vista (listado)
+    private IncidenciaAgregado incidencia; // Incidencia seleccionada (detalle)
 
     private String dnitecnicoSeleccionado;
     private String estadoSeleccionado;
 
-    private List<IncidenciaAgregado> incidenciasFiltradas;
     private List<String> estados;
     private List<Usuario> tecnicos;
 
-    public String listar_admin() { 
+    public String listar_incidencias()
+    { 
+        try
+        {
+            switch (SessionManager.getSessionUserRole())
+            {
+                case ADMIN:   return listar_admin();
+                case TECNICO: return listar_tecnico();
+                case USER:    return listar_usuario();
+                default:      return "error";
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            return "error";
+        }
+        
+    }
+
+    /* ================================================================================
+     * 
+     *      FUNCIONALIDADES DEL USUARIO
+     * 
+     */
+
+    public String listar_usuario()
+    { 
+        try { 
+            incidencias = incidenciaService.getIncidenicasAgregadoSolicitante(SessionManager.getSessionUser());
+            incidenciasMostradas = incidencias;
+            return "exito";
+        } catch (Exception e) { 
+            e.printStackTrace(); 
+            return "error";
+        }
+    }
+
+
+    /* ================================================================================
+     * 
+     *      FUNCIONALIDADES DEL TECNICO
+     * 
+     */
+
+    private String listar_tecnico()
+    { 
+        try { 
+            incidencias = incidenciaService.getIncidenicasAgregadoTecnico(SessionManager.getSessionUser());
+            incidenciasMostradas = incidencias;
+            return "exito";
+        } catch (Exception e) { 
+            e.printStackTrace(); 
+            return "error";
+        }
+    }
+
+    /* ================================================================================
+     * 
+     *      FUNCIONALIDADES DEL ADMIN
+     * 
+     */
+
+    private String listar_admin()
+    { 
         try { 
             incidencias = incidenciaService.getAllIncidenciasAgregado();
-            incidenciasFiltradas = new ArrayList<>(incidencias);
+            incidenciasMostradas = new ArrayList<>(incidencias);
             estados = EstadoIncidencia.toList();
             tecnicos = usuarioService.getAllTecnicos();
             return "exito";
@@ -43,18 +108,27 @@ public class BeanIncidencias implements java.io.Serializable
         }
     }
 
-    public void filtrarIncidencias() {
-        incidenciasFiltradas = incidencias.stream()
+    public void filtrarIncidencias()
+    {
+        incidenciasMostradas = incidencias.stream()
             .filter(i -> (dnitecnicoSeleccionado == null || i.getTecnicoDni().equals(dnitecnicoSeleccionado)))
             .filter(i -> (estadoSeleccionado == null ||  i.getEstadoActual().equals(EstadoIncidencia.fromString(estadoSeleccionado))))
             .collect(Collectors.toList());
     }
 
-    public void resetFiltros() {
+    public void resetFiltros()
+    {
         dnitecnicoSeleccionado = null;
         estadoSeleccionado = null;
-        incidenciasFiltradas = new ArrayList<>(incidencias); // recarga todas las incidencias
+        incidenciasMostradas = new ArrayList<>(incidencias); // recarga todas las incidencias
     }
+
+
+    /* ================================================================================
+     * 
+     *      GETTERS & SETTERS
+     * 
+     */
 
     public IncidenciaService getIncidenciaService() {
         return incidenciaService;
@@ -92,12 +166,12 @@ public class BeanIncidencias implements java.io.Serializable
         this.estadoSeleccionado = estadoSeleccionado;
     }
 
-    public List<IncidenciaAgregado> getIncidenciasFiltradas() {
-        return incidenciasFiltradas;
+    public List<IncidenciaAgregado> getIncidenciasMostradas() {
+        return incidenciasMostradas;
     }
 
-    public void setIncidenciasFiltradas(List<IncidenciaAgregado> incidenciasFiltradas) {
-        this.incidenciasFiltradas = incidenciasFiltradas;
+    public void setIncidenciasMostradas(List<IncidenciaAgregado> incidenciasFiltradas) {
+        this.incidenciasMostradas = incidenciasFiltradas;
     }
 
     public List<String> getEstados() {

@@ -9,22 +9,17 @@ import es.tew.infrastructure.PersistenceFactory;
 import es.tew.model.HistorialEstado;
 import es.tew.model.Incidencia;
 import es.tew.model.IncidenciaAgregado;
+import es.tew.model.Usuario;
 import es.tew.model.HistorialEstado.EstadoIncidencia;
 
 public class IncidenciaServiceImpl implements IncidenciaService
 {
-    @Override
-    public boolean exists(Incidencia data) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'exists'");
-    }
 
-    @Override
-    public Optional<Incidencia> valid(Incidencia data) 
-    {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'verify'");
-    }
+    /* ================================================================================
+     * 
+     *      OPERACIONES CRUD BASICAS
+     * 
+     */
 
     @Override
     public void save(Incidencia data)
@@ -53,15 +48,34 @@ public class IncidenciaServiceImpl implements IncidenciaService
         return PersistenceFactory.getIncidenciaDAO().getAll();
     }
 
+    /* ================================================================================
+     * 
+     *      OPERACIONES READ AVANZADAS
+     * 
+     */
+
     @Override
     public List<IncidenciaAgregado> getAllIncidenciasAgregado()
     {
-        List<Incidencia> incidencias = PersistenceFactory.getIncidenciaDAO().getOrderedByCreationDate();
+        List<Incidencia> incidencias = PersistenceFactory.getIncidenciaDAO().getAllOrderedByCreationDate();
         return construirAgregadoIncidencias(incidencias);
     }
 
     @Override
-    public List<IncidenciaAgregado> construirAgregadoIncidencias(List<Incidencia> incidencias)
+    public List<IncidenciaAgregado> getIncidenicasAgregadoTecnico(Usuario tecnico)
+    {
+        List<Incidencia> incidencias = PersistenceFactory.getIncidenciaDAO().getByTecnicoOrderedByCreationDate(tecnico.getDni());
+        return construirAgregadoIncidencias(incidencias);
+    }
+
+    @Override
+    public List<IncidenciaAgregado> getIncidenicasAgregadoSolicitante(Usuario solicitante)
+    {
+        List<Incidencia> incidencias = PersistenceFactory.getIncidenciaDAO().getBySolicitanteOrderedByCreationDate(solicitante.getDni());
+        return construirAgregadoIncidencias(incidencias);
+    }
+
+    private List<IncidenciaAgregado> construirAgregadoIncidencias(List<Incidencia> incidencias)
     {
         List<IncidenciaAgregado> agregados = new LinkedList<>();
 
@@ -112,5 +126,18 @@ public class IncidenciaServiceImpl implements IncidenciaService
         }
 
         return agregados;
+    }
+
+    @Override
+    public boolean exists(Incidencia data) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'exists'");
+    }
+
+    @Override
+    public Optional<Incidencia> valid(Incidencia data) 
+    {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'verify'");
     }
 }

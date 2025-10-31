@@ -110,7 +110,7 @@ public class IncidenciaDAOImpl implements IncidenciaDAO{
     }
 
     @Override
-    public List<Incidencia> getOrderedByCreationDate()
+    public List<Incidencia> getAllOrderedByCreationDate()
     {
         // Retrieve all Comentario records from the database
         List<Incidencia> comentarios = DBHelper.executeQuery(con -> {
@@ -137,5 +137,73 @@ public class IncidenciaDAOImpl implements IncidenciaDAO{
 
         // Return the list of Comentario objects
         return comentarios;
+    }
+
+    @Override
+    public List<Incidencia> getByTecnicoOrderedByCreationDate(String dnitecnico) {
+        List<Incidencia> incidencias = DBHelper.executeQuery(con -> {
+            List<Incidencia> result = new ArrayList<>();
+            String sql = "SELECT * FROM " + TABLE_NAME + " WHERE TECNICO = ? ORDER BY FECHA_CREACION DESC";
+
+            try (
+                PreparedStatement stmt = con.prepareStatement(sql)
+            ) {
+                stmt.setString(1, dnitecnico);
+
+                try (ResultSet rs = stmt.executeQuery()) {
+                    while (rs.next()) {
+                        Timestamp tmp = rs.getTimestamp("FECHA_CREACION");
+                        result.add(new Incidencia(
+                            rs.getInt("ID"),
+                            rs.getString("TITULO"),
+                            rs.getString("DESCRIPCION"),
+                            tmp != null ? tmp.toLocalDateTime() : null,
+                            rs.getString("CATEGORIA"),
+                            rs.getString("SOLICITANTE"),
+                            rs.getString("TECNICO")
+                        ));
+                    }
+                }
+            }
+
+            return result;
+        });
+
+        // Return the list of Incidencia objects
+        return incidencias;
+    }
+
+    @Override
+    public List<Incidencia> getBySolicitanteOrderedByCreationDate(String dniesolicitante) {
+        List<Incidencia> incidencias = DBHelper.executeQuery(con -> {
+            List<Incidencia> result = new ArrayList<>();
+            String sql = "SELECT * FROM " + TABLE_NAME + " WHERE SOLICITANTE = ? ORDER BY FECHA_CREACION DESC";
+
+            try (
+                PreparedStatement stmt = con.prepareStatement(sql)
+            ) {
+                stmt.setString(1, dniesolicitante);
+
+                try (ResultSet rs = stmt.executeQuery()) {
+                    while (rs.next()) {
+                        Timestamp tmp = rs.getTimestamp("FECHA_CREACION");
+                        result.add(new Incidencia(
+                            rs.getInt("ID"),
+                            rs.getString("TITULO"),
+                            rs.getString("DESCRIPCION"),
+                            tmp != null ? tmp.toLocalDateTime() : null,
+                            rs.getString("CATEGORIA"),
+                            rs.getString("SOLICITANTE"),
+                            rs.getString("TECNICO")
+                        ));
+                    }
+                }
+            }
+
+            return result;
+        });
+
+        // Return the list of Incidencia objects
+        return incidencias;
     }
 }
