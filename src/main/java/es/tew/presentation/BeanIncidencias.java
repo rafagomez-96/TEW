@@ -18,28 +18,50 @@ import jakarta.inject.Named;
 @SessionScoped 
 public class BeanIncidencias implements java.io.Serializable
 {
+    // Servicios
     private final IncidenciaService incidenciaService = ServiceFactory.getIncidenciaService(); 
     private final UsuarioService usuarioService = ServiceFactory.getUsuarioService();
 
+    // Listado
     private List<IncidenciaAgregado> incidencias; // Incidencias enviadas al cliente (listado)
     private List<IncidenciaAgregado> incidenciasMostradas; // Incidencias mostradas en la vista (listado)
-    private IncidenciaAgregado incidencia; // Incidencia seleccionada (detalle)
 
-    private String dnitecnicoSeleccionado;
-    private String estadoSeleccionado;
-
+    // Filtro
     private List<String> estados;
     private List<Usuario> tecnicos;
+    private String dnitecnicoSeleccionado;
+    private String estadoSeleccionado;
+    
+    // Detalle
+    private IncidenciaAgregado incidencia; // Incidencia seleccionada (detalle)
 
-    public String listar_incidencias()
+
+    /* ================================================================================
+     * ================================================================================
+     * 
+     *      FUNCIONALIDADES DEL LISTADO DE INCIDENCIAS
+     * 
+     * ================================================================================
+     * ================================================================================
+     */
+
+
+     /* ----------------------------------------
+     *
+     *     Punto de entrada
+     * 
+     */
+
+    // Lista las incidencias segun el rol del usuario en sesion. 
+    public String listarIncidencias()
     { 
         try
         {
             switch (SessionManager.getSessionUserRole())
             {
-                case ADMIN:   return listar_admin();
-                case TECNICO: return listar_tecnico();
-                case USER:    return listar_usuario();
+                case ADMIN:   return listarAdmin();
+                case TECNICO: return listarTecnico();
+                case USER:    return listarUsuario();
                 default:      return "error";
             }
         }
@@ -51,13 +73,14 @@ public class BeanIncidencias implements java.io.Serializable
         
     }
 
-    /* ================================================================================
-     * 
-     *      FUNCIONALIDADES DEL USUARIO
+    /* ----------------------------------------
+     *
+     *     Logica para cada rol
      * 
      */
 
-    public String listar_usuario()
+    // Listar incidencias para un usuario normal (solicitante)
+    private String listarUsuario()
     { 
         try { 
             incidencias = incidenciaService.getIncidenicasAgregadoSolicitante(SessionManager.getSessionUser());
@@ -69,14 +92,8 @@ public class BeanIncidencias implements java.io.Serializable
         }
     }
 
-
-    /* ================================================================================
-     * 
-     *      FUNCIONALIDADES DEL TECNICO
-     * 
-     */
-
-    private String listar_tecnico()
+    // Listar incidencias para un tecnico
+    private String listarTecnico()
     { 
         try { 
             incidencias = incidenciaService.getIncidenicasAgregadoTecnico(SessionManager.getSessionUser());
@@ -88,13 +105,8 @@ public class BeanIncidencias implements java.io.Serializable
         }
     }
 
-    /* ================================================================================
-     * 
-     *      FUNCIONALIDADES DEL ADMIN
-     * 
-     */
-
-    private String listar_admin()
+    // Listar incidencias para un administrador
+    private String listarAdmin()
     { 
         try { 
             incidencias = incidenciaService.getAllIncidenciasAgregado();
@@ -107,6 +119,12 @@ public class BeanIncidencias implements java.io.Serializable
             return "error";
         }
     }
+
+    /* ----------------------------------------
+     *
+     *     Logica para filtrado (admin)
+     * 
+     */
 
     public void filtrarIncidencias()
     {
@@ -125,9 +143,49 @@ public class BeanIncidencias implements java.io.Serializable
 
 
     /* ================================================================================
+     * ================================================================================
+     * 
+     *      FUNCIONALIDADES DEL DETALLE DE INCIDENCIA
+     * 
+     * ================================================================================
+     * ================================================================================
+     */
+
+    public String mostrarDetalle()
+    {
+        if (incidencia == null) return "error"; // No deberia pasar nunca
+
+        // Comprobar permisos de acceso a la incidencia
+        try
+        {
+            // Tecnicos solo acceden a incidencias asignadas
+            if (SessionManager.getSessionUserRole() == Usuario.Roles.TECNICO)
+                if (!incidencia.getTecnicoDni().equals(SessionManager.getSessionUser().getDni()))
+                    return "noaccess";
+
+            // Usuarios solo acceden a sus propias incidencias
+            if (SessionManager.getSessionUserRole() == Usuario.Roles.USER)
+                if (!incidencia.getSolicitanteDni().equals(SessionManager.getSessionUser().getDni()))
+                    return "noaccess";
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            return "error";
+        }
+        
+        return "exito";
+    }
+
+
+
+     /* ================================================================================
+     * ================================================================================
      * 
      *      GETTERS & SETTERS
      * 
+     * ================================================================================
+     * ================================================================================
      */
 
     public IncidenciaService getIncidenciaService() {

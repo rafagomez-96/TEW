@@ -47,6 +47,32 @@ public class IncidenciaAgregado {
         this.categoria = incidencia.getCategoria();
     }
 
+    public IncidenciaAgregado(IncidenciaAgregado incidencia)
+    {
+        this.id = incidencia.getId();
+        this.titulo = incidencia.getTitulo();
+        this.descripcion = incidencia.getDescripcion();
+        this.fechaCreacion = incidencia.getFechaCreacion();
+        this.categoria = incidencia.getCategoria();
+
+        this.solicitanteDni = incidencia.getSolicitanteDni();
+        this.solicitantePasswd = incidencia.getSolicitantePasswd();
+        this.solicitanteRol = incidencia.getSolicitanteRol();
+        this.solicitanteNombre = incidencia.getSolicitanteNombre();
+        this.solicitanteApellidos = incidencia.getSolicitanteApellidos();
+
+        this.tecnicoDni = incidencia.getTecnicoDni();
+        this.tecnicoPasswd = incidencia.getTecnicoPasswd();
+        this.tecnicoRol = incidencia.getTecnicoRol();
+        this.tecnicoNombre = incidencia.getTecnicoNombre();
+        this.tecnicoApellidos = incidencia.getTecnicoApellidos();
+
+        this.comentarios = incidencia.getComentarios();
+        this.historialEstados = incidencia.getHistorialEstados();
+        this.estadoActual = incidencia.getEstadoActual();
+        this.ultimaModificacion = incidencia.getUltimaModificacion();
+    }
+
     /* Métodos */
     public void setSolicitante(Usuario solicitante)
     {

@@ -54,7 +54,7 @@
 
                 <p:column>
                     <f:facet name="header">#{msgs.detalle}</f:facet> 
-                    <p:commandLink action="detalle" value="#{msgs.detalle}" inmediate="true" update="tablaListado">  
+                    <p:commandLink action="#{beanIncidencias.mostrarDetalle}" value="#{msgs.detalle}" inmediate="true">  
                         <f:setPropertyActionListener target="#{beanIncidencias.incidencia}" value="#{incidencia}"/>  
                     </p:commandLink>  
                 </p:column>
