@@ -1,13 +1,13 @@
 package es.tew.presentation;
 
 import java.io.Serializable;
-import java.util.Map;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
 import es.tew.business.Interfaces.UsuarioService;
 import es.tew.infrastructure.ServiceFactory;
 import es.tew.model.Usuario;
+import es.tew.presentation.utils.SessionManager;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -48,8 +48,7 @@ public class BeanLogin implements Serializable {
             }
 
             user = fromService.get(); 
-            Map<String, Object> session = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();  
-            session.put("LOGGEDIN_USER", user);
+            SessionManager.setSessionUser(user);
 
             System.out.println("Login success for user: " + user.getDni() + " | Outcome: " + user.getRol()); //DEBUG
             return user.getRol().toString();
@@ -62,9 +61,7 @@ public class BeanLogin implements Serializable {
 
     public String logout() { 
         try { 
-            Map<String, Object> session = 
-            FacesContext.getCurrentInstance().getExternalContext().getSessionMap();  
-            session.put("LOGGEDIN_USER", null);  
+            SessionManager.setSessionUser(null);  
             return "logout"; 
         } catch (Exception e) { 
             System.err.println(e.getMessage());
@@ -72,9 +69,12 @@ public class BeanLogin implements Serializable {
         }
     }
 
-    public boolean isLogged() { 
-        Map<String, Object> session = 
-        FacesContext.getCurrentInstance().getExternalContext().getSessionMap();  
-        return session.getOrDefault("LOGGEDIN_USER", null) != null; 
+    public boolean isLogged()
+    {
+        try
+        {
+            return SessionManager.getSessionUser() != null; 
+        }
+        catch (Exception e) { return false; }
     }
 }
