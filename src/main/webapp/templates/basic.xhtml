@@ -26,6 +26,13 @@
                     <!-- Genericas -->
                     <p:menuitem value="#{msgs.menu_incidencias}" action="#{beanIncidencias.listarIncidencias}"></p:menuitem>
 
+                    <!-- Admin -->
+                    <p:submenu label="#{msgs.menu_administrar}" rendered="#{beanLogin.isRolAdmin()}"> 
+                        <p:menuitem value="#{msgs.menu_usuarios}" action="#{beanUsuarios.listarUsuarios}"></p:menuitem>
+                        <p:menuitem value="#{msgs.menu_creausuario}"></p:menuitem> 
+                        <p:menuitem value="#{msgs.menu_estadisticas}"></p:menuitem> 
+                    </p:submenu>
+
 
                     <f:facet name="options"> 
                         <h:commandLink value="#{msgs.enlaceIdiomaES}" 

@@ -86,6 +86,17 @@
       </navigation-case> 
    </navigation-rule>
 
+   <!-- Listado de Usuarios (Admin) -->
+   <navigation-rule>  
+      <from-view-id>*</from-view-id>   
+      <navigation-case>  
+         <from-action>#{beanUsuarios.listarUsuarios}</from-action>  
+         <from-outcome>exito</from-outcome>  
+         <to-view-id>/restricted/admin/listadoUsuarios.xhtml</to-view-id> 
+         <redirect/>
+      </navigation-case>
+   </navigation-rule>
+
    <!-- Test -->
    <navigation-rule>  
       <from-view-id>*</from-view-id>   

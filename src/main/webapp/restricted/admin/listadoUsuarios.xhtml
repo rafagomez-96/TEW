@@ -1,0 +1,39 @@
+<ui:composition
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    template="/templates/basic.xhtml"
+>
+    <ui:define name="subsubtitle">Usuarios</ui:define>
+
+    <ui:define name="cuerpo">
+        <h:form id="formUsuarios">
+            
+            <!-- Tabla de usuarios -->
+            <p:dataTable var="usuario" value="#{beanUsuarios.usuarios}" border="1" id="tablaUsuarios">
+                
+                <p:column>
+                    <f:facet name="header">DNI</f:facet>
+                    #{usuario.dni}
+                </p:column>
+
+                <p:column>
+                    <f:facet name="header">Nombre</f:facet>
+                    #{usuario.nombre}
+                </p:column>
+
+                <p:column>
+                    <f:facet name="header">Apellidos</f:facet>
+                    #{usuario.apellidos}
+                </p:column>
+
+                <p:column>
+                    <f:facet name="header">Rol</f:facet>
+                    #{usuario.rol.toString()}
+                </p:column>
+            </p:dataTable>
+        </h:form>
+    </ui:define>
+</ui:composition>
