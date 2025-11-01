@@ -168,4 +168,28 @@ public class UsuarioDAOImpl implements UsuarioDAO{
 
         return tecnicos;
     }
+
+    @Override
+    public Optional<Usuario> getByDniAndPassword(String dni, String password) {
+        return DBHelper.executeQuery(con -> {
+            Usuario result = null;
+            String sql = "SELECT * FROM " + TABLE_NAME + " WHERE DNI = ? AND PASSWD = ?";
+            try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+                pstmt.setObject(1, dni);
+                pstmt.setObject(2, password);
+                try (ResultSet rs = pstmt.executeQuery()) {
+                    if (rs.next()) {
+                        result = new Usuario(
+                            rs.getString("DNI"),
+                            rs.getString("PASSWD"),
+                            Roles.valueOf(rs.getString("ROL")),
+                            rs.getString("NOMBRE"),
+                            rs.getString("APELLIDOS")
+                        );
+                    }
+                }
+            }
+            return Optional.ofNullable(result);
+        });
+    }
 }

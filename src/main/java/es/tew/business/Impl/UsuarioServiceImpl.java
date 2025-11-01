@@ -50,15 +50,15 @@ public class UsuarioServiceImpl implements UsuarioService
     public Optional<Usuario> verify(Usuario data) {
         if (data == null) return Optional.empty();
 
-        Optional<Usuario> userOpt = PersistenceFactory.getUsuarioDAO().getById(data.getDni());
-        if (userOpt.isEmpty()) return Optional.empty();
+        // Check credentials
+        Optional<Usuario> userOpt = PersistenceFactory.getUsuarioDAO().getByDniAndPassword(data.getDni(), data.getPasswd());
 
+        // If user not found, return empty
+        if(!userOpt.isPresent()) return Optional.empty();
+        
         Usuario user = userOpt.get();
-        if (user.getPasswd().equals(data.getPasswd())) {
-            return Optional.of(user);
-        }
-
-        return Optional.empty();
+        user.setPasswd(null); // Remove password before returning
+        return Optional.of(user);
     }
     
 
