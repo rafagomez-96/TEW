@@ -55,64 +55,16 @@ public class BeanIncidencias implements java.io.Serializable
     // Lista las incidencias segun el rol del usuario en sesion. 
     public String listarIncidencias()
     { 
-        try
-        {
-            switch (SessionManager.getSessionUserRole())
-            {
-                case ADMIN:   return listarAdmin();
-                case TECNICO: return listarTecnico();
-                case USER:    return listarUsuario();
-                default:      return "error";
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            return "error";
-        }
-        
-    }
-
-    /* ----------------------------------------
-     *
-     *     Logica para cada rol
-     * 
-     */
-
-    // Listar incidencias para un usuario normal (solicitante)
-    private String listarUsuario()
-    { 
         try { 
-            incidencias = incidenciaService.getIncidenicasAgregadoSolicitante(SessionManager.getSessionUser());
-            incidenciasMostradas = incidencias;
-            return "exito";
-        } catch (Exception e) { 
-            e.printStackTrace(); 
-            return "error";
-        }
-    }
-
-    // Listar incidencias para un tecnico
-    private String listarTecnico()
-    { 
-        try { 
-            incidencias = incidenciaService.getIncidenicasAgregadoTecnico(SessionManager.getSessionUser());
-            incidenciasMostradas = incidencias;
-            return "exito";
-        } catch (Exception e) { 
-            e.printStackTrace(); 
-            return "error";
-        }
-    }
-
-    // Listar incidencias para un administrador
-    private String listarAdmin()
-    { 
-        try { 
-            incidencias = incidenciaService.getAllIncidenciasAgregado();
+            incidencias = incidenciaService.listIncidenciaByUserAccess(SessionManager.getSessionUser());
             incidenciasMostradas = new ArrayList<>(incidencias);
-            estados = EstadoIncidencia.toList();
-            tecnicos = usuarioService.getAllTecnicos();
+
+            if (SessionManager.getSessionUserRole() == Usuario.Roles.ADMIN)
+            {
+                // Logica para filtros (admin)
+                estados = EstadoIncidencia.toList();
+                tecnicos = usuarioService.listByRole(Usuario.Roles.TECNICO);
+            }
             return "exito";
         } catch (Exception e) { 
             e.printStackTrace(); 

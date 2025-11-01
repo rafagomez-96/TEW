@@ -27,31 +27,9 @@ public interface GenericService<T>
 
     /* =======================================================================
      *  
-     *  CRUD OPERATIONS
+     *  GENERIC METHODS
      * 
      */
 
-    /**
-     * Saves the given data to the system.
-     * @param data
-     */
-    public void save(T data);
-
-    /**
-     * Updates the given data in the system.
-     * @param data
-     */
-    public void update(T data);
-
-    /**
-     * Deletes the given data from the system.
-     * @param data
-     */
-    public void delete(T data);
-
-    /**
-     * Retrieves all data of type T from the system.
-     * @return List of all T data.
-     */
-    public List<T> getAll();
+     public List<T> listAll();
 }
