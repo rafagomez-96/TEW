@@ -5,6 +5,7 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import es.tew.model.Usuario;
 import es.tew.model.Usuario.Roles;
@@ -14,6 +15,13 @@ import es.tew.persistence.Utils.DBHelper;
 public class UsuarioDAOImpl implements UsuarioDAO{
 
     private static final String TABLE_NAME = "USUARIOS";
+
+    /* ======================================================================
+     *
+     *     BASIC CRUD OPERATIONS
+     * 
+     * ====================================================================== 
+    */
 
     @Override
     public void save(Usuario data)
@@ -105,15 +113,15 @@ public class UsuarioDAOImpl implements UsuarioDAO{
     }
 
     @Override
-    public Usuario getByDni(String dni) {
+    public Optional<Usuario> getById(Object id) {
         return DBHelper.executeQuery(con -> {
-            Usuario usuario = null;
+            Usuario result = null;
             String sql = "SELECT * FROM " + TABLE_NAME + " WHERE DNI = ?";
             try (PreparedStatement pstmt = con.prepareStatement(sql)) {
-                pstmt.setString(1, dni);
+                pstmt.setObject(1, id);
                 try (ResultSet rs = pstmt.executeQuery()) {
                     if (rs.next()) {
-                        usuario = new Usuario(
+                        result = new Usuario(
                             rs.getString("DNI"),
                             rs.getString("PASSWD"),
                             Roles.valueOf(rs.getString("ROL")),
@@ -123,18 +131,26 @@ public class UsuarioDAOImpl implements UsuarioDAO{
                     }
                 }
             }
-            return usuario;
+            return Optional.ofNullable(result);
         });
     }
 
+
+    /* ======================================================================
+     *
+     *     OTHER OPERATIONS
+     * 
+     * ====================================================================== 
+    */
+
     @Override
-    public List<Usuario> getAllTecnicos() {
+    public List<Usuario> getByRole(Usuario.Roles rol) {
         List<Usuario> tecnicos = DBHelper.executeQuery(con -> {
             List<Usuario> result = new ArrayList<>();
             String sql = "SELECT * FROM " + TABLE_NAME + " WHERE ROL = ?";
             
             try (PreparedStatement stmt = con.prepareStatement(sql)) {
-                stmt.setString(1, Usuario.Roles.TECNICO.toString());
+                stmt.setString(1, rol.toString());
                 try (ResultSet rs = stmt.executeQuery()) {
                     while (rs.next()) {
                         result.add(new Usuario(

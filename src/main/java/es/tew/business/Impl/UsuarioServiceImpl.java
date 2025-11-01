@@ -10,22 +10,28 @@ import es.tew.model.Usuario;
 public class UsuarioServiceImpl implements UsuarioService
 {
     @Override
-    public Optional<Usuario> verify(Usuario data)
-    {
-        Usuario user = PersistenceFactory.getUsuarioDAO().getByDni(data.getDni());
+    public Optional<Usuario> verify(Usuario data) {
+        if (data == null) return Optional.empty();
 
-        if (data == null || user == null) return Optional.empty();
-        
-        if (user.getPasswd().equals(data.getPasswd())) return Optional.of(user);
-        
+        Optional<Usuario> userOpt = PersistenceFactory.getUsuarioDAO().getById(data.getDni());
+        if (userOpt.isEmpty()) return Optional.empty();
+
+        Usuario user = userOpt.get();
+        if (user.getPasswd().equals(data.getPasswd())) {
+            return Optional.of(user);
+        }
+
         return Optional.empty();
     }
 
     @Override
     public boolean exists(Usuario data) {
-        Usuario user = PersistenceFactory.getUsuarioDAO().getByDni(data.getDni());
-        return user != null;
+        if (data == null) return false;
+        return PersistenceFactory.getUsuarioDAO()
+                .getById(data.getDni())
+                .isPresent();
     }
+
 
     @Override
     public Optional<Usuario> valid(Usuario data)
@@ -67,7 +73,7 @@ public class UsuarioServiceImpl implements UsuarioService
     @Override
     public List<Usuario> getAllTecnicos()
     {
-        return PersistenceFactory.getUsuarioDAO().getAllTecnicos();
+        return PersistenceFactory.getUsuarioDAO().getByRole(Usuario.Roles.TECNICO);
     }
 
     @Override

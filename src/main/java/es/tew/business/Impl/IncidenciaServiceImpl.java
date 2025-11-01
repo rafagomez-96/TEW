@@ -87,18 +87,16 @@ public class IncidenciaServiceImpl implements IncidenciaService
             // 2. Añadir el solicitante
             if (incidencia.getSolicitante() != null)
             {
-                nuevo.setSolicitante(
-                    PersistenceFactory.getUsuarioDAO().getByDni(incidencia.getSolicitante())
-                );
+                Optional<Usuario> optUser = PersistenceFactory.getUsuarioDAO().getById(incidencia.getSolicitante());
+                if (optUser.isPresent()) nuevo.setSolicitante(optUser.get());
             }
             
 
             // 3. Añadir el técnico (si lo tiene asignado)
             if (incidencia.getTecnico() != null)
             {
-                nuevo.setTecnico(
-                    PersistenceFactory.getUsuarioDAO().getByDni(incidencia.getTecnico())
-                );
+                Optional<Usuario> optUser = PersistenceFactory.getUsuarioDAO().getById(incidencia.getTecnico());
+                if (optUser.isPresent()) nuevo.setTecnico(optUser.get());
             }
 
             // 4. Añadir los comentarios
