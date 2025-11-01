@@ -11,4 +11,5 @@ public interface UsuarioService extends GenericService<Usuario>
 
     public Optional<Usuario> verify(Usuario data);
     public List<Usuario> getAllTecnicos();
+    public String generatePassword();
 }

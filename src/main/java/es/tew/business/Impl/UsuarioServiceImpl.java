@@ -23,8 +23,8 @@ public class UsuarioServiceImpl implements UsuarioService
 
     @Override
     public boolean exists(Usuario data) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'exists'");
+        Usuario user = PersistenceFactory.getUsuarioDAO().getByDni(data.getDni());
+        return user != null;
     }
 
     @Override
@@ -37,7 +37,10 @@ public class UsuarioServiceImpl implements UsuarioService
     @Override
     public void save(Usuario data)
     {
-        //FIXME. Verificaciones previas si son necesarias
+        if (exists(data)) {
+            throw new IllegalArgumentException("El usuario con DNI " + data.getDni() + " ya existe.");
+        }
+
         PersistenceFactory.getUsuarioDAO().save(data);
     }
 
@@ -65,5 +68,21 @@ public class UsuarioServiceImpl implements UsuarioService
     public List<Usuario> getAllTecnicos()
     {
         return PersistenceFactory.getUsuarioDAO().getAllTecnicos();
+    }
+
+    @Override
+    public String generatePassword()
+    {
+        String caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        int longitud = 8;
+
+        StringBuilder psswd = new StringBuilder();
+        for (int i = 0; i < longitud; i++)
+        {
+            int index = (int) (Math.random() * caracteres.length());
+            psswd.append(caracteres.charAt(index));
+        }
+
+        return psswd.toString();
     }
 }

@@ -1,11 +1,12 @@
 package es.tew.presentation;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import es.tew.business.Interfaces.UsuarioService;
 import es.tew.infrastructure.ServiceFactory;
-import es.tew.model.IncidenciaAgregado;
 import es.tew.model.Usuario;
+import es.tew.model.Usuario.Roles;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Named;
 
@@ -20,7 +21,10 @@ public class BeanUsuarios implements java.io.Serializable
     private List<Usuario> usuarios;
 
     // Crear
-    private IncidenciaAgregado usuario;
+    private Usuario nuevoUsuario;
+    private List<Usuario.Roles> rolesDisponibles;
+    private boolean created;
+    private String errorMsg;
 
     /* ================================================================================
      * ================================================================================
@@ -48,6 +52,58 @@ public class BeanUsuarios implements java.io.Serializable
     /* ================================================================================
      * ================================================================================
      * 
+     *      FUNCIONALIDADES DE CREACION DE USUARIOS
+     * 
+     * ================================================================================
+     * ================================================================================
+     */
+
+    public void iniciaUsuario()
+    {
+        nuevoUsuario = new Usuario();
+        created = false;
+
+        rolesDisponibles = new ArrayList<>();
+        for (Usuario.Roles rol : Usuario.Roles.values())
+        {
+            if (rol != Usuario.Roles.ADMIN)
+            {
+                rolesDisponibles.add(rol);
+            }
+        }
+    }
+
+    public String salvaUsuario()
+    {
+        // No se pueden crear usuarios ADMIN desde la aplicacion
+        if (Roles.ADMIN.equals(nuevoUsuario.getRol())) return "error";
+
+        // Generar password si no se ha indicado ninguna
+        String passwd = nuevoUsuario.getPasswd();
+        if (passwd != null) return "error";
+
+        // Comprobar si el usuario ya existe
+        if(usuarioService.exists(nuevoUsuario)) return "error";
+        
+        passwd = usuarioService.generatePassword();
+        nuevoUsuario.setPasswd(passwd);
+
+        // Guardar el usuario
+        try {
+            usuarioService.save(nuevoUsuario);
+            created = true;
+        }
+        catch (Exception e)
+        { 
+            e.printStackTrace();
+            return "error";
+        }
+        return "continuar";
+    }
+
+    /* ================================================================================
+     * ================================================================================
+     * 
      *      GETTERS & SETTERS
      * 
      * ================================================================================
@@ -62,12 +118,27 @@ public class BeanUsuarios implements java.io.Serializable
         this.usuarios = usuarios;
     }
 
-    public IncidenciaAgregado getUsuario() {
-        return usuario;
+    public Usuario getNuevoUsuario() {
+        return nuevoUsuario;
     }
 
-    public void setUsuario(IncidenciaAgregado usuario) {
-        this.usuario = usuario;
+    public void setNuevoUsuario(Usuario usuario) {
+        this.nuevoUsuario = usuario;
     }
 
+    public List<Usuario.Roles> getRolesDisponibles() {
+        return rolesDisponibles;
+    }
+
+    public void setRolesDisponibles(List<Usuario.Roles> rolesDisponibles) {
+        this.rolesDisponibles = rolesDisponibles;
+    }
+
+    public boolean getCreated() {
+        return this.created;
+    }
+
+    public void setCreated(boolean created) {
+        this.created = created;
+    }
 }

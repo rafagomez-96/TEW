@@ -1,0 +1,126 @@
+<ui:composition
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    template="/templates/basic.xhtml"
+>
+
+    <ui:define name="subsubtitle">Crear Usuario</ui:define>
+
+    <ui:define name="cuerpo">
+        <h:form id="formCrearUsuario">
+
+            <!-- PANEL DE ALTA -->
+            <p:panel
+                id="panelAlta"
+                header="Nuevo usuario"
+                style="max-width:600px; margin:auto; margin-bottom: 2em;"
+            >
+                <h:panelGrid columns="3" cellpadding="6">
+
+                    <h:outputLabel for="dni" value="DNI:" />
+                    <p:inputText
+                        id="dni"
+                        value="#{beanUsuarios.nuevoUsuario.dni}"
+                        required="true"
+                        requiredMessage="El DNI es obligatorio"
+                        validatorMessage="El formato del DNI no es válido (8 dígitos seguidos de una letra mayúscula)."
+                        disabled="#{beanUsuarios.created}"
+                    >
+                        <f:validator validatorId="DNIValidator" />
+                    </p:inputText>
+                    <p:message for="dni"/>
+
+                    <h:outputLabel for="nombre" value="Nombre:" />
+                    <p:inputText
+                        id="nombre"
+                        value="#{beanUsuarios.nuevoUsuario.nombre}"
+                        required="true"
+                        requiredMessage="El nombre es obligatorio"
+                        validatorMessage="El tamaño máximo es de 50 caracteres"
+                        disabled="#{beanUsuarios.created}"
+                    >
+                        <f:validateLength maximum="50" />
+                    </p:inputText>
+                    <p:message for="nombre"/>
+
+                    <h:outputLabel for="apellidos" value="Apellidos:" />
+                    <p:inputText
+                        id="apellidos"
+                        value="#{beanUsuarios.nuevoUsuario.apellidos}"
+                        required="true"
+                        requiredMessage="Los apellidos son obligatorios"
+                        validatorMessage="El tamaño máximo es de 100 caracteres"
+                        disabled="#{beanUsuarios.created}"
+                    >
+                        <f:validateLength maximum="100" />
+                    </p:inputText>
+                    <p:message for="apellidos"/>
+
+                    <h:outputLabel for="rol" value="Rol:" />
+                    <p:selectOneMenu 
+                        id="rol" 
+                        value="#{beanUsuarios.nuevoUsuario.rol}" 
+                        required="true" 
+                        requiredMessage="Debe seleccionar un rol."
+                        disabled="#{beanUsuarios.created}"
+                    >
+                        <f:selectItem itemLabel="Seleccione un rol" itemValue="" noSelectionOption="true" />
+                        <f:selectItems 
+                            value="#{beanUsuarios.rolesDisponibles}" 
+                            var="rol" 
+                            itemLabel="#{rol.toString()}" 
+                            itemValue="#{rol}"
+                        />
+                    </p:selectOneMenu>
+                    <p:message for="rol"/>
+
+                </h:panelGrid>
+
+                <p:separator rendered="#{not beanUsuarios.created}"/>
+
+                <div style="text-align:center; margin-top:10px;" rendered="#{not beanUsuarios.created}">
+                    <p:commandButton 
+                        value="Guardar" 
+                        action="#{beanUsuarios.salvaUsuario}" 
+                        process="@form"
+                        update="panelAlta"
+                        icon="pi pi-save" 
+                        style="margin-right: 2em;"
+                        rendered="#{not beanUsuarios.created}"
+                    /> <!-- No se puede usar ajax para confirmacion ya que no evalua rendered y disabled -->
+                    <p:commandButton 
+                        value="Volver" 
+                        action="#{beanUsuarios.listarUsuarios}" 
+                        icon="pi pi-arrow-left" 
+                        styleClass="ui-button-secondary"
+                        rendered="#{not beanUsuarios.created}"
+                    />
+                </div>
+            </p:panel>
+
+            <!-- PANEL DE CONFIRMACIÓN -->
+            <p:panel
+                id="panelConfirmacion"
+                header="Confirmación"
+                style="max-width:600px; margin:auto;"
+                rendered="#{beanUsuarios.created}"
+            >
+                <h:panelGrid columns="2" cellpadding="6">
+                    <h:outputLabel for="passwd" value="Contraseña generada:" />
+                    <h:outputText id="passwd" value="#{beanUsuarios.nuevoUsuario.passwd}" style="font-weight:bold;" />
+                </h:panelGrid>
+
+                <p:separator />
+
+                <div style="text-align:center; margin-top:10px;">
+                    <p:commandButton value="Confirmar" action="#{beanUsuarios.listarUsuarios}" icon="pi pi-check" />
+                </div>
+            </p:panel>
+
+
+        </h:form>
+    </ui:define>
+</ui:composition>

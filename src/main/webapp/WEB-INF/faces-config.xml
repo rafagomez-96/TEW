@@ -97,6 +97,26 @@
       </navigation-case>
    </navigation-rule>
 
+   <!-- Crea Usuario (Admin) -->
+   <navigation-rule>  
+      <from-view-id>*</from-view-id>   
+      <navigation-case>  
+         <from-outcome>creausuario</from-outcome>  
+         <to-view-id>/restricted/admin/creaUsuario.xhtml</to-view-id> 
+         <redirect/>
+      </navigation-case>
+   </navigation-rule>
+
+   <navigation-rule>  
+      <from-view-id>/restricted/admin/creaUsuario.xhtml</from-view-id>   
+      <navigation-case>  
+         <from-action>#{beanUsuarios.salvaUsuario}</from-action>  
+         <from-outcome>continuar</from-outcome>  
+         <to-view-id>/restricted/admin/creaUsuario.xhtml</to-view-id>  
+         <redirect/> 
+      </navigation-case> 
+   </navigation-rule>
+
    <!-- Test -->
    <navigation-rule>  
       <from-view-id>*</from-view-id>   
