@@ -1,27 +1,89 @@
-<ui:composition xmlns="http://www.w3.org/1999/xhtml"  
-xmlns:h="http://java.sun.com/jsf/html" 
-xmlns:f="http://java.sun.com/jsf/core"  
-xmlns:ui="http://java.sun.com/jsf/facelets"  
-xmlns:p="http://primefaces.org/ui"  
-template="/templates/basic.xhtml"> 
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+>
 
-<ui:define name="subtitle">Login</ui:define>
 
-<ui:define name="cuerpo">
-    <h:form id="formlogin"> 
-        <p:messages/> 
-        
-        <h:panelGrid columns="2"> 
-            <h:outputLabel for="dni" value="#{msgs.dni}" /> 
-            <p:inputText id="dni" value="#{beanLogin.user.dni}" required="true" /> 
+<h:head>
+    <title>Iniciar Sesión - Gestión de Incidencias</title>
+    <meta charset="UTF-8" />
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background: #fff;
+            padding: 3rem 4rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 360px;
+        }
+        h1 {
+            color: #1a237e;
+            margin-bottom: 1.5rem;
+        }
+        .ui-inputfield {
+            width: 100%;
+        }
+        .ui-message {
+            margin-top: 10px;
+        }
+        .login-button {
+            background-color: #3949ab !important;
+            border: none !important;
+            color: white !important;
+            padding: 0.75rem 2rem !important;
+            font-size: 1rem !important;
+            border-radius: 6px !important;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 15px;
+            width: 100%;
+        }
+        .login-button:hover {
+            background-color: #283593 !important;
+        }
+        .disclaimer {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #555;
+            line-height: 1.5;
+        }
+    </style>
+</h:head>
 
-            <h:outputLabel for="passwd" value="#{msgs.login_pass}" /> 
-            <p:password id="passwd" value="#{beanLogin.user.passwd}" required="true" /> 
-        </h:panelGrid> 
+<h:body>
+    <div class="login-container">
+        <h1>Iniciar Sesión</h1>
 
-        <p:commandButton value="#{msgs.login_enviar}" action="#{beanLogin.login}" update="@all"/> 
+        <h:form id="formlogin">
+            <p:messages id="messages" showDetail="true" autoUpdate="true"/>
 
-    </h:form> 
-</ui:define>
+            <h:panelGrid columns="2" cellpadding="5" style="margin-bottom: 2em; text-align: left; width: 100%;">
+                <h:outputLabel for="dni" value="#{msgs.dni}" />
+                <p:inputText id="dni" value="#{beanLogin.user.dni}" required="true" label="DNI"/>
 
-</ui:composition> 
+                <h:outputLabel for="passwd" value="#{msgs.login_pass}" />
+                <p:password id="passwd" value="#{beanLogin.user.passwd}" required="true" label="Contraseña"/>
+            </h:panelGrid>
+
+            <p:commandButton value="#{msgs.login_enviar}"
+                             action="#{beanLogin.login}"
+                             update="@form"
+                             styleClass="login-button" />
+        </h:form>
+
+        <ui:include src="/snippets/disclaimer.xhtml" />
+    </div>
+</h:body>
+</html>

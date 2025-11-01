@@ -33,7 +33,7 @@
       </navigation-case>
    </navigation-rule>
 
-   <!-- Redirect based on role to home (no necesariamente en login) -->
+   <!-- Redirect based on role to home (no necesariamente en login)-->
    <navigation-rule>  
       <from-view-id>*</from-view-id>  
       <navigation-case>  
