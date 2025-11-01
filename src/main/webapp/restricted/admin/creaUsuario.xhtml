@@ -7,7 +7,7 @@
     template="/templates/basic.xhtml"
 >
 
-    <ui:define name="subsubtitle">Crear Usuario</ui:define>
+    <ui:define name="subsubtitle">#{msgs.tab_users}</ui:define>
 
     <ui:define name="cuerpo">
         <h:form id="formCrearUsuario">
@@ -15,59 +15,54 @@
             <!-- PANEL DE ALTA -->
             <p:panel
                 id="panelAlta"
-                header="Nuevo usuario"
+                header="#{msgs.menu_creausuario}"
                 style="max-width:600px; margin:auto; margin-bottom: 2em;"
             >
                 <h:panelGrid columns="3" cellpadding="6">
 
-                    <h:outputLabel for="dni" value="DNI:" />
+                    <h:outputLabel for="dni" value="#{msgs.user_dni}:" />
                     <p:inputText
                         id="dni"
                         value="#{beanUsuarios.nuevoUsuario.dni}"
                         required="true"
-                        requiredMessage="El DNI es obligatorio"
-                        validatorMessage="El formato del DNI no es válido (8 dígitos seguidos de una letra mayúscula)."
+                        requiredMessage="#{msgs.crea_dni_req}"
+                        validatorMessage="#{msgs.crea_dni_val}"
                         disabled="#{beanUsuarios.created}"
                     >
                         <f:validator validatorId="DNIValidator" />
                     </p:inputText>
                     <p:message for="dni"/>
 
-                    <h:outputLabel for="nombre" value="Nombre:" />
+                    <h:outputLabel for="nombre" value="#{msgs.user_name}:" />
                     <p:inputText
                         id="nombre"
                         value="#{beanUsuarios.nuevoUsuario.nombre}"
                         required="true"
-                        requiredMessage="El nombre es obligatorio"
-                        validatorMessage="El tamaño máximo es de 50 caracteres"
+                        requiredMessage="#{msgs.crea_name_req}"
                         disabled="#{beanUsuarios.created}"
-                    >
-                        <f:validateLength maximum="50" />
-                    </p:inputText>
+                    />
                     <p:message for="nombre"/>
 
-                    <h:outputLabel for="apellidos" value="Apellidos:" />
+                    <h:outputLabel for="apellidos" value="#{msgs.user_surname}:" />
                     <p:inputText
                         id="apellidos"
                         value="#{beanUsuarios.nuevoUsuario.apellidos}"
                         required="true"
-                        requiredMessage="Los apellidos son obligatorios"
-                        validatorMessage="El tamaño máximo es de 100 caracteres"
+                        requiredMessage="#{msgs.crea_surname_req}"
                         disabled="#{beanUsuarios.created}"
                     >
-                        <f:validateLength maximum="100" />
                     </p:inputText>
                     <p:message for="apellidos"/>
 
-                    <h:outputLabel for="rol" value="Rol:" />
+                    <h:outputLabel for="rol" value="#{msgs.user_role}:" />
                     <p:selectOneMenu 
                         id="rol" 
                         value="#{beanUsuarios.nuevoUsuario.rol}" 
                         required="true" 
-                        requiredMessage="Debe seleccionar un rol."
+                        requiredMessage="#{msgs.crea_role_req}"
                         disabled="#{beanUsuarios.created}"
                     >
-                        <f:selectItem itemLabel="Seleccione un rol" itemValue="" noSelectionOption="true" />
+                        <f:selectItem itemLabel="#{msgs.crea_role_select}" itemValue="" noSelectionOption="true" />
                         <f:selectItems 
                             value="#{beanUsuarios.rolesDisponibles}" 
                             var="rol" 
@@ -83,7 +78,7 @@
 
                 <div style="text-align:center; margin-top:10px;" rendered="#{not beanUsuarios.created}">
                     <p:commandButton 
-                        value="Guardar" 
+                        value="#{msgs.button_save}" 
                         action="#{beanUsuarios.salvaUsuario}" 
                         process="@form"
                         update="panelAlta"
@@ -92,7 +87,7 @@
                         rendered="#{not beanUsuarios.created}"
                     /> <!-- No se puede usar ajax para confirmacion ya que no evalua rendered y disabled -->
                     <p:commandButton 
-                        value="Volver" 
+                        value="#{msgs.button_back}" 
                         action="#{beanUsuarios.listarUsuarios}" 
                         icon="pi pi-arrow-left" 
                         styleClass="ui-button-secondary"
@@ -109,14 +104,14 @@
                 rendered="#{beanUsuarios.created}"
             >
                 <h:panelGrid columns="2" cellpadding="6">
-                    <h:outputLabel for="passwd" value="Contraseña generada:" />
+                    <h:outputLabel for="passwd" value="#{msgs.user_password}" />
                     <h:outputText id="passwd" value="#{beanUsuarios.nuevoUsuario.passwd}" style="font-weight:bold;" />
                 </h:panelGrid>
 
                 <p:separator />
 
                 <div style="text-align:center; margin-top:10px;">
-                    <p:commandButton value="Confirmar" action="#{beanUsuarios.listarUsuarios}" icon="pi pi-check" />
+                    <p:commandButton value="#{msgs.button_confirm}" action="#{beanUsuarios.listarUsuarios}" icon="pi pi-check" />
                 </div>
             </p:panel>
 

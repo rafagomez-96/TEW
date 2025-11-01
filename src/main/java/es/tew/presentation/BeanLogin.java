@@ -68,6 +68,21 @@ public class BeanLogin implements Serializable
         }
     }
 
+    public String goToHome()
+    {
+        try
+        {
+            Usuario currentUser = SessionManager.getSessionUser();
+            if (currentUser == null) return "login";
+            return currentUser.getRol().toString();
+        }
+        catch (Exception e)
+        {
+            System.err.println(e.getMessage());
+            return "error";
+        }
+    }
+
     /* ================================================================================
      * 
      *      COMPROBACIONES

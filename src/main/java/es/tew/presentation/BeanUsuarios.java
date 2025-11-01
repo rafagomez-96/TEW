@@ -24,7 +24,6 @@ public class BeanUsuarios implements java.io.Serializable
     private Usuario nuevoUsuario;
     private List<Usuario.Roles> rolesDisponibles;
     private boolean created;
-    private String errorMsg;
 
     /* ================================================================================
      * ================================================================================
