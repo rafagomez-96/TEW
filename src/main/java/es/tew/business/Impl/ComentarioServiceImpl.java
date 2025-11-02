@@ -9,43 +9,41 @@ import es.tew.model.Comentario;
 
 public class ComentarioServiceImpl implements ComentarioService
 {
-    @Override
-    public boolean exists(Comentario data) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'exists'");
-    }
+    /* =======================================================================
+     *  
+     *  VALIDATION METHODS
+     * 
+     */
 
     @Override
     public Optional<Comentario> valid(Comentario data)
     {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'verify'");
+        throw new UnsupportedOperationException("Unimplemented method 'valid'");
     }
 
     @Override
-    public void save(Comentario data)
-    {
-        //FIXME. Verificaciones previas si son necesarias
-        PersistenceFactory.getComentarioDAO().save(data);
+    public boolean exists(Comentario data) {
+        if (data == null) return false;
+        return PersistenceFactory.getComentarioDAO()
+                .getById(data.getId())
+                .isPresent();
     }
 
-    @Override
-    public void update(Comentario data)
-    {
-        //FIXME. Verificaciones previas si son necesarias
-        PersistenceFactory.getComentarioDAO().update(data);
-    }
+    /* =======================================================================
+     *  
+     *  GENERIC METHODS
+     * 
+     */
 
     @Override
-    public void delete(Comentario data)
-    {
-        //FIXME. Verificaciones previas si son necesarias
-        PersistenceFactory.getComentarioDAO().delete(data);
-    }
+    public List<Comentario> listAll() { return PersistenceFactory.getComentarioDAO().getAll(); }
 
-    @Override
-    public List<Comentario> getAll()
-    {
-        return PersistenceFactory.getComentarioDAO().getAll();
-    }
+    /* =======================================================================
+     *  
+     *  SPECIFIC METHODS
+     * 
+     */
+
+    // TODO: Implementar métodos específicos para Comentario si es necesario
 }

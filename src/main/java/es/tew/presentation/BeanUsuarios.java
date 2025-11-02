@@ -38,7 +38,7 @@ public class BeanUsuarios implements java.io.Serializable
     {
         try
         {
-            usuarios = usuarioService.getAll();
+            usuarios = usuarioService.listAll();
             return "exito";
         }
         catch (Exception e)
@@ -83,13 +83,10 @@ public class BeanUsuarios implements java.io.Serializable
 
         // Comprobar si el usuario ya existe
         if(usuarioService.exists(nuevoUsuario)) return "error";
-        
-        passwd = usuarioService.generatePassword();
-        nuevoUsuario.setPasswd(passwd);
 
         // Guardar el usuario
         try {
-            usuarioService.save(nuevoUsuario);
+            passwd = usuarioService.saveUserAndGeneratePassword(nuevoUsuario);
             created = true;
         }
         catch (Exception e)

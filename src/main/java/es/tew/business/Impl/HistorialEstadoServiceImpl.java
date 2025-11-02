@@ -9,43 +9,41 @@ import es.tew.model.HistorialEstado;
 
 public class HistorialEstadoServiceImpl implements HistorialEstadoService
 {
-    @Override
-    public boolean exists(HistorialEstado data) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'exists'");
-    }
+    /* =======================================================================
+     *  
+     *  VALIDATION METHODS
+     * 
+     */
 
     @Override
     public Optional<HistorialEstado> valid(HistorialEstado data)
     {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'verify'");
+        throw new UnsupportedOperationException("Unimplemented method 'valid'");
     }
 
     @Override
-    public void save(HistorialEstado data)
-    {
-        //FIXME. Verificaciones previas si son necesarias
-        PersistenceFactory.getHistorialEstadoDAO().save(data);
+    public boolean exists(HistorialEstado data) {
+        if (data == null) return false;
+        return PersistenceFactory.getHistorialEstadoDAO()
+                .getById(data.getId())
+                .isPresent();
     }
 
-    @Override
-    public void update(HistorialEstado data)
-    {
-        //FIXME. Verificaciones previas si son necesarias
-        PersistenceFactory.getHistorialEstadoDAO().update(data);
-    }
+    /* =======================================================================
+     *  
+     *  GENERIC METHODS
+     * 
+     */
 
     @Override
-    public void delete(HistorialEstado data)
-    {
-        //FIXME. Verificaciones previas si son necesarias
-        PersistenceFactory.getHistorialEstadoDAO().delete(data);
-    }
+    public List<HistorialEstado> listAll() { return PersistenceFactory.getHistorialEstadoDAO().getAll(); }
 
-    @Override
-    public List<HistorialEstado> getAll()
-    {
-        return PersistenceFactory.getHistorialEstadoDAO().getAll();
-    }
+    /* =======================================================================
+     *  
+     *  SPECIFIC METHODS
+     * 
+     */
+
+    // TODO: Implementar métodos específicos para HistorialEstado si es necesario
 }

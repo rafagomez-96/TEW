@@ -6,6 +6,10 @@ import es.tew.model.Comentario;
 
 public interface ComentarioDAO extends GenericDAO<Comentario>
 {
-    // TODO. any specific methods for Comentario if needed
+    /**
+     * Obtiene los comentarios asociados a una incidencia
+     * @param id Id de la incidencia
+     * @return Lista de comentarios asociados a la incidencia
+     */
     List<Comentario> getByIncidenciaId(int id);
 }

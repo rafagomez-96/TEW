@@ -17,7 +17,12 @@
         <h:body> 
             <h:form style="margin-bottom: 2em;"> 
                 <p:menubar> 
-                    <p:menuitem value="TEW16"> </p:menuitem>
+                    <p:menuitem
+                        value="TEW16"
+                        action="#{beanLogin.goToHome}"
+                        styleClass="tew16-button"
+                        style="background-color: #d4d4d4;"
+                    ></p:menuitem>
 
                     <!-- Login y Logout -->
                     <p:menuitem value="#{msgs.menu_login}"  action="#{beanLogin.login}"  actionListener="#{beanLogin.iniciaUser}" rendered="#{!beanLogin.isLogged()}" icon="pi pi-sign-out"></p:menuitem>

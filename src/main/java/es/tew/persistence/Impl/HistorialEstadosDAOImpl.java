@@ -6,6 +6,7 @@ import java.sql.Statement;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import es.tew.model.HistorialEstado;
 import es.tew.model.HistorialEstado.EstadoIncidencia;
@@ -15,6 +16,13 @@ import es.tew.persistence.Utils.DBHelper;
 public class HistorialEstadosDAOImpl implements HistorialEstadoDAO {
 
     private static final String TABLE_NAME = "HISTORIALESTADOS";
+
+    /* ======================================================================
+     *
+     *     BASIC CRUD OPERATIONS
+     * 
+     * ====================================================================== 
+    */
 
     @Override
     public void save(HistorialEstado data)
@@ -103,6 +111,37 @@ public class HistorialEstadosDAOImpl implements HistorialEstadoDAO {
         // Return the list of Comentario objects
         return comentarios;
     }
+
+    @Override
+    public Optional<HistorialEstado> getById(Object id) {
+        return DBHelper.executeQuery(con -> {
+            HistorialEstado result = null;
+            String sql = "SELECT * FROM " + TABLE_NAME + " WHERE DNI = ?";
+            try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+                pstmt.setObject(1, id);
+                try (ResultSet rs = pstmt.executeQuery()) {
+                    if (rs.next()) {
+                        Timestamp tmp = rs.getTimestamp("FECHA");
+                        result = new HistorialEstado(
+                            rs.getInt("ID"),
+                            rs.getInt("INCIDENCIA"),
+                            tmp != null ? tmp.toLocalDateTime(): null,
+                            EstadoIncidencia.fromString(rs.getString("ESTADO_ANTERIOR")),
+                            EstadoIncidencia.fromString(rs.getString("ESTADO_NUEVO"))
+                        );
+                    }
+                }
+            }
+            return Optional.ofNullable(result);
+        });
+    }
+
+    /* ======================================================================
+     *
+     *     OTHER OPERATIONS
+     * 
+     * ====================================================================== 
+    */
 
     @Override
     public List<HistorialEstado> getByIncidenciaId(int historialEstadoId) {

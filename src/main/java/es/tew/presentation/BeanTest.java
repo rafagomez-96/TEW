@@ -25,10 +25,10 @@ public class BeanTest implements java.io.Serializable
 
     public String listado() { 
         try { 
-            comentarios = comentarioService.getAll();
-            historialEstados = historialEstadoService.getAll();
-            incidencias = incidenciaService.getAll();
-            usuarios = usuarioService.getAll();
+            comentarios = comentarioService.listAll();
+            historialEstados = historialEstadoService.listAll();
+            incidencias = incidenciaService.listAll();
+            usuarios = usuarioService.listAll();
             return "exito"; 
         } catch (Exception e) { 
             e.printStackTrace(); 

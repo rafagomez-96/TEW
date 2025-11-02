@@ -15,65 +15,71 @@ import es.tew.model.HistorialEstado.EstadoIncidencia;
 public class IncidenciaServiceImpl implements IncidenciaService
 {
 
-    /* ================================================================================
+    /* =======================================================================
+     *  
+     *  VALIDATION METHODS
      * 
-     *      OPERACIONES CRUD BASICAS
-     * 
-     */
+    */
 
     @Override
-    public void save(Incidencia data)
+    public Optional<Incidencia> valid(Incidencia data)
     {
-        //FIXME. Verificaciones previas si son necesarias
-        PersistenceFactory.getIncidenciaDAO().save(data);
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'valid'");
     }
 
     @Override
-    public void update(Incidencia data)
-    {
-        //FIXME. Verificaciones previas si son necesarias
-        PersistenceFactory.getIncidenciaDAO().update(data);
+    public boolean exists(Incidencia data) {
+        if (data == null) return false;
+        return PersistenceFactory.getIncidenciaDAO()
+                .getById(data.getId())
+                .isPresent();
     }
 
-    @Override
-    public void delete(Incidencia data)
-    {
-        //FIXME. Verificaciones previas si son necesarias
-        PersistenceFactory.getIncidenciaDAO().delete(data);
-    }
-
-    @Override
-    public List<Incidencia> getAll()
-    {
-        return PersistenceFactory.getIncidenciaDAO().getAll();
-    }
-
-    /* ================================================================================
+    /* =======================================================================
+     *  
+     *  GENERIC METHODS
      * 
-     *      OPERACIONES READ AVANZADAS
-     * 
-     */
+    */
 
-    @Override
-    public List<IncidenciaAgregado> getAllIncidenciasAgregado()
+     @Override
+     public List<Incidencia> listAll() { return PersistenceFactory.getIncidenciaDAO().getAll(); }
+ 
+     /* =======================================================================
+      *  
+      *  SPECIFIC METHODS
+      * 
+    */
+
+    public List<IncidenciaAgregado> listIncidenciaByUserAccess(Usuario usuario)
     {
-        List<Incidencia> incidencias = PersistenceFactory.getIncidenciaDAO().getAllOrderedByCreationDate();
+        if (usuario == null) return new LinkedList<>();
+
+        List<Incidencia> incidencias;
+        switch (usuario.rol)
+        {
+            case ADMIN:
+                incidencias = PersistenceFactory.getIncidenciaDAO().getAllOrderedByCreationDate();
+                break;
+            case TECNICO:
+                incidencias = PersistenceFactory.getIncidenciaDAO().getByTecnicoOrderedByCreationDate(usuario.getDni());
+                break;
+            case USER:
+                incidencias = PersistenceFactory.getIncidenciaDAO().getBySolicitanteOrderedByCreationDate(usuario.getDni());
+                break;
+            default:
+                incidencias = new LinkedList<>();
+                break;
+        }
+
         return construirAgregadoIncidencias(incidencias);
     }
 
-    @Override
-    public List<IncidenciaAgregado> getIncidenicasAgregadoTecnico(Usuario tecnico)
-    {
-        List<Incidencia> incidencias = PersistenceFactory.getIncidenciaDAO().getByTecnicoOrderedByCreationDate(tecnico.getDni());
-        return construirAgregadoIncidencias(incidencias);
-    }
-
-    @Override
-    public List<IncidenciaAgregado> getIncidenicasAgregadoSolicitante(Usuario solicitante)
-    {
-        List<Incidencia> incidencias = PersistenceFactory.getIncidenciaDAO().getBySolicitanteOrderedByCreationDate(solicitante.getDni());
-        return construirAgregadoIncidencias(incidencias);
-    }
+    /* =======================================================================
+     *  
+     *  AUXILIARY LOGIC
+     * 
+    */
 
     private List<IncidenciaAgregado> construirAgregadoIncidencias(List<Incidencia> incidencias)
     {
@@ -87,18 +93,16 @@ public class IncidenciaServiceImpl implements IncidenciaService
             // 2. Añadir el solicitante
             if (incidencia.getSolicitante() != null)
             {
-                nuevo.setSolicitante(
-                    PersistenceFactory.getUsuarioDAO().getByDni(incidencia.getSolicitante())
-                );
+                Optional<Usuario> optUser = PersistenceFactory.getUsuarioDAO().getById(incidencia.getSolicitante());
+                if (optUser.isPresent()) nuevo.setSolicitante(optUser.get());
             }
             
 
             // 3. Añadir el técnico (si lo tiene asignado)
             if (incidencia.getTecnico() != null)
             {
-                nuevo.setTecnico(
-                    PersistenceFactory.getUsuarioDAO().getByDni(incidencia.getTecnico())
-                );
+                Optional<Usuario> optUser = PersistenceFactory.getUsuarioDAO().getById(incidencia.getTecnico());
+                if (optUser.isPresent()) nuevo.setTecnico(optUser.get());
             }
 
             // 4. Añadir los comentarios
@@ -126,18 +130,5 @@ public class IncidenciaServiceImpl implements IncidenciaService
         }
 
         return agregados;
-    }
-
-    @Override
-    public boolean exists(Incidencia data) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'exists'");
-    }
-
-    @Override
-    public Optional<Incidencia> valid(Incidencia data) 
-    {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'verify'");
     }
 }

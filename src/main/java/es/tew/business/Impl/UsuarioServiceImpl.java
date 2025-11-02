@@ -9,69 +9,86 @@ import es.tew.model.Usuario;
 
 public class UsuarioServiceImpl implements UsuarioService
 {
-    @Override
-    public Optional<Usuario> verify(Usuario data)
-    {
-        Usuario user = PersistenceFactory.getUsuarioDAO().getByDni(data.getDni());
 
-        if (data == null || user == null) return Optional.empty();
-        
-        if (user.getPasswd().equals(data.getPasswd())) return Optional.of(user);
-        
-        return Optional.empty();
-    }
-
-    @Override
-    public boolean exists(Usuario data) {
-        Usuario user = PersistenceFactory.getUsuarioDAO().getByDni(data.getDni());
-        return user != null;
-    }
+    /* =======================================================================
+     *  
+     *  VALIDATION METHODS
+     * 
+     */
 
     @Override
     public Optional<Usuario> valid(Usuario data)
     {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'verify'");
+        throw new UnsupportedOperationException("Unimplemented method 'valid'");
     }
 
     @Override
-    public void save(Usuario data)
+    public boolean exists(Usuario data) {
+        if (data == null) return false;
+        return PersistenceFactory.getUsuarioDAO()
+                .getById(data.getDni())
+                .isPresent();
+    }
+
+    /* =======================================================================
+     *  
+     *  GENERIC METHODS
+     * 
+     */
+
+    @Override
+    public List<Usuario> listAll() { return PersistenceFactory.getUsuarioDAO().getAll(); }
+
+    /* =======================================================================
+     *  
+     *  SPECIFIC METHODS
+     * 
+     */
+
+    @Override
+    public Optional<Usuario> verify(Usuario data) {
+        if (data == null) return Optional.empty();
+
+        // Check credentials
+        Optional<Usuario> userOpt = PersistenceFactory.getUsuarioDAO().getByDniAndPassword(data.getDni(), data.getPasswd());
+
+        // If user not found, return empty
+        if(!userOpt.isPresent()) return Optional.empty();
+        
+        Usuario user = userOpt.get();
+        user.setPasswd(null); // Remove password before returning
+        return Optional.of(user);
+    }
+    
+
+    @Override
+    public List<Usuario> listByRole(Usuario.Roles rol)
     {
-        if (exists(data)) {
-            throw new IllegalArgumentException("El usuario con DNI " + data.getDni() + " ya existe.");
-        }
-
-        PersistenceFactory.getUsuarioDAO().save(data);
+        return PersistenceFactory.getUsuarioDAO().getByRole(rol);
     }
 
-    @Override
-    public void update(Usuario data)
+    public String saveUserAndGeneratePassword(Usuario usuario)
     {
-        //FIXME. Verificaciones previas si son necesarias
-        PersistenceFactory.getUsuarioDAO().update(data);
+        if (usuario == null) throw new IllegalArgumentException("El usuario no puede ser nulo");
+
+        String generatedPassword = generatePassword();
+        usuario.setPasswd(generatedPassword);
+
+        PersistenceFactory.getUsuarioDAO().save(usuario);
+
+        return generatedPassword;
     }
 
-    @Override
-    public void delete(Usuario data)
-    {
-        //FIXME. Verificaciones previas si son necesarias
-        PersistenceFactory.getUsuarioDAO().delete(data);
-    }
 
-    @Override
-    public List<Usuario> getAll()
-    {
-        return PersistenceFactory.getUsuarioDAO().getAll();
-    }
+    
+    /* =======================================================================
+     *  
+     *  AUXILIARY LOGIC
+     * 
+     */
 
-    @Override
-    public List<Usuario> getAllTecnicos()
-    {
-        return PersistenceFactory.getUsuarioDAO().getAllTecnicos();
-    }
-
-    @Override
-    public String generatePassword()
+    private String generatePassword()
     {
         String caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
         int longitud = 8;
