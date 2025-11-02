@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import es.tew.model.Comentario;
 import es.tew.persistence.DAO.ComentarioDAO;
@@ -14,6 +15,13 @@ import es.tew.persistence.Utils.DBHelper;
 public class ComentarioDAOImpl implements ComentarioDAO {
 
     private static final String TABLE_NAME = "COMENTARIOS";
+
+    /* ======================================================================
+     *
+     *     BASIC CRUD OPERATIONS
+     * 
+     * ====================================================================== 
+    */
 
     @Override
     public void save(Comentario data)
@@ -104,6 +112,37 @@ public class ComentarioDAOImpl implements ComentarioDAO {
         // Return the list of Comentario objects
         return comentarios;
     }
+
+    @Override
+    public Optional<Comentario> getById(Object id) {
+        return DBHelper.executeQuery(con -> {
+            Comentario result = null;
+            String sql = "SELECT * FROM " + TABLE_NAME + " WHERE DNI = ?";
+            try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+                pstmt.setObject(1, id);
+                try (ResultSet rs = pstmt.executeQuery()) {
+                    if (rs.next()) {
+                        Timestamp tmp = rs.getTimestamp("FECHA");
+                        result = new Comentario(
+                            rs.getInt("ID"),
+                            rs.getInt("INCIDENCIA"),
+                            rs.getString("AUTOR"),
+                            tmp != null ? tmp.toLocalDateTime(): null,
+                            rs.getString("MENSAJE")
+                        );
+                    }
+                }
+            }
+            return Optional.ofNullable(result);
+        });
+    }
+
+    /* ======================================================================
+     *
+     *     OTHER OPERATIONS
+     * 
+     * ====================================================================== 
+    */
     
     @Override
     public List<Comentario> getByIncidenciaId(int incidenciaId) {

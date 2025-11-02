@@ -8,7 +8,5 @@ import es.tew.model.Usuario;
 
 public interface IncidenciaService extends GenericService<Incidencia>
 {    
-    public List<IncidenciaAgregado> getAllIncidenciasAgregado();
-    public List<IncidenciaAgregado> getIncidenicasAgregadoTecnico(Usuario tecnico);
-    public List<IncidenciaAgregado> getIncidenicasAgregadoSolicitante(Usuario solicitante);
+    public List<IncidenciaAgregado> listIncidenciaByUserAccess(Usuario usuario);
 }

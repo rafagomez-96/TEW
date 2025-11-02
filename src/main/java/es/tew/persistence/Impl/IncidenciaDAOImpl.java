@@ -6,6 +6,7 @@ import java.sql.Statement;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import es.tew.model.Incidencia;
 import es.tew.persistence.DAO.IncidenciaDAO;
@@ -14,6 +15,13 @@ import es.tew.persistence.Utils.DBHelper;
 public class IncidenciaDAOImpl implements IncidenciaDAO{
 
     private static final String TABLE_NAME = "INCIDENCIAS";
+
+    /* ======================================================================
+     *
+     *     BASIC CRUD OPERATIONS
+     * 
+     * ====================================================================== 
+    */
 
     @Override
     public void save(Incidencia data)
@@ -108,6 +116,39 @@ public class IncidenciaDAOImpl implements IncidenciaDAO{
         // Return the list of Comentario objects
         return comentarios;
     }
+
+    @Override
+    public Optional<Incidencia> getById(Object id) {
+        return DBHelper.executeQuery(con -> {
+            Incidencia result = null;
+            String sql = "SELECT * FROM " + TABLE_NAME + " WHERE ID = ?";
+            try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+                pstmt.setObject(1, id);
+                try (ResultSet rs = pstmt.executeQuery()) {
+                    if (rs.next()) {
+                        Timestamp tmp = rs.getTimestamp("FECHA_CREACION");
+                        result = new Incidencia(
+                            rs.getInt("ID"),
+                            rs.getString("TITULO"),
+                            rs.getString("DESCRIPCION"),
+                            tmp != null ? tmp.toLocalDateTime(): null,
+                            rs.getString("CATEGORIA"),
+                            rs.getString("SOLICITANTE"),
+                            rs.getString("TECNICO")
+                        );
+                    }
+                }
+            }
+            return Optional.ofNullable(result);
+        });
+    }
+
+    /* ======================================================================
+     *
+     *     OTHER OPERATIONS
+     * 
+     * ====================================================================== 
+    */
 
     @Override
     public List<Incidencia> getAllOrderedByCreationDate()
