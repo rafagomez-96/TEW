@@ -2,6 +2,7 @@ package es.tew.business.Impl;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import es.tew.business.Interfaces.IncidenciaService;
@@ -51,6 +52,7 @@ public class IncidenciaServiceImpl implements IncidenciaService
       * 
     */
 
+    @Override
     public List<IncidenciaAgregado> listIncidenciaByUserAccess(Usuario usuario)
     {
         if (usuario == null) return new LinkedList<>();
@@ -73,6 +75,40 @@ public class IncidenciaServiceImpl implements IncidenciaService
         }
 
         return construirAgregadoIncidencias(incidencias);
+    }
+
+    /* =======================================================================
+     *  
+     *  ESTADÍSTICAS (para ADMIN)
+     *  Nota: Delegamos en IncidenciaDAO y retornamos estructuras listas para UI.
+     *  Añadir comentarios ilustrativos e intuitivos en todas las partes modificadas/añadidas.
+     * 
+    */
+
+    @Override
+    public Map<String, Long> getConteoPorEstadoActual() {
+        // Delegación directa al DAO; si fuese null, devolvemos un mapa inmutable vacío para evitar NPE en la UI.
+        Map<String, Long> res = PersistenceFactory.getIncidenciaDAO().getNumeroIncidenciasPorEstado();
+        return res != null ? res : Map.of();
+    }
+
+    @Override
+    public Map<String, Long> getConteoPorCategoria() {
+        // Conteo de incidencias por categoría (INCIDENCIAS.CATEGORIA)
+        Map<String, Long> res = PersistenceFactory.getIncidenciaDAO().getNumeroIncidenciasPorCategoria();
+        return res != null ? res : Map.of();
+    }
+    
+    @Override
+    public Double getTiempoMedioResolucion() {
+        // Media del tiempo de resolución en segundos; puede devolver null si no hay incidencias cerradas
+        return PersistenceFactory.getIncidenciaDAO().getTiempoMedioResolucion();
+    }
+
+    @Override
+    public Incidencia getIncidenciaAbiertaMasAntigua() {
+        // Incidencia cuya FECHA_CREACION es mínima entre las que no están cerradas (estado actual != 'Cerrada')
+        return PersistenceFactory.getIncidenciaDAO().getIncidenciaMasAntiguaSinResolver();
     }
 
     /* =======================================================================

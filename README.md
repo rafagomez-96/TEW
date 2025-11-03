@@ -5,7 +5,7 @@
 | Miembro | Correo |
 |-|-|
 | [Adrián Badiola Sánchez](https://github.com/SpookyAdrin) | UO266757@uniovi.es |
-| Rafael Eduardo Gómez Villegas | UO284442@uniovi.es |
+| [Rafael Eduardo Gómez Villegas](https://github.com/rafagomez-96) | UO284442@uniovi.es |
 | [Ángel Arróspide Marco](https://github.com/uo294319) | UO294319@uniovi.es |
 
 ## Contenido
